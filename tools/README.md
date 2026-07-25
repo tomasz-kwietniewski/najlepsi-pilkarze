@@ -13,6 +13,8 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
 
 - **check_parity.py** - bramka zgodności: liczy punkty wszystkich graczy silnikiem JS (node)
   i Pythonem (`scoring_weights`) i porównuje. Odpalana w CI przed każdym deployem.
+  Testy samych narzędzi: `python test/tools.test.py` (walidacje `merge_detail`, mapowanie
+  klub->liga, parser wag, integralność `players.json`) - też w CI.
 
 - **build_league_split.py** - generuje pole `byLeague` (rozbicie 4 krajowych kategorii per liga)
   z pola `detail`; waliduje, że sumy zgadzają się z `counts`. **Uruchamiaj po każdej zmianie
@@ -30,6 +32,12 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
   nanosi je razem z `detail`. Wypisuje też **graczy spoza rankingu** z podium - to główne źródło
   nowych nazwisk. Tożsamością gracza jest tytuł artykułu (pole `source`), nie nazwisko:
   „Luis Suárez" z lat 60. to inny człowiek niż Urugwajczyk.
+
+- **fetch_sources.py [`--apply`]** - uzupełnia brakujące pole `source` (link do artykułu).
+  Domyślnie dry-run: wypisuje propozycje z opisem do przejrzenia. Weryfikuje kandydata
+  (pełna nazwa musi być w tytule - inaczej wyszukiwarka podsuwa krewnych: dla „Paolo Maldini"
+  trafiał syn Daniel; opis musi mówić o piłkarzu; artykuł nie może być już przypisany).
+  Nazwy spolszczone (Szewczenko, Nedvěd) mają jawny alias w `ALIAS`.
 
 - **fetch_photos.py [`--size N`] [`--force`]** - dociąga brakujące zdjęcia do `public/img/<slug>.jpg`
   z API Wikipedii. Zdjęcia hostujemy lokalnie - hotlink do Wikimedia nie działa (rate limit + HTTP 400).

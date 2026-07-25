@@ -36,6 +36,9 @@ jobs:
       - name: Testy punktacji (JS) + smoke na players.json
         run: node test/scoring.test.js
 
+      - name: Testy narzedzi (Python) - walidacje, mapowania, integralnosc danych
+        run: python3 test/tools.test.py
+
       - name: Parity JS vs Python + walidacja wag
         run: python3 tools/check_parity.py
 
