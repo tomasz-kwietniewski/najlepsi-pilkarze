@@ -7,8 +7,17 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
 ## Punktacja
 
 - **scoring_weights.py** - czyta wagi WPROST z `public/scoring.js` i udostępnia je Pythonowi
-  (`WEIGHTS`, `cat_points`, `score_player`). **Nie kopiuj wag do skryptów** - wcześniejsze repliki
-  rozjechały się z oryginałem (ME 9 vs 10, Copa 4,5 vs 5) i cicho zaniżały raporty.
+  (`WEIGHTS`, `LEAGUE_MULT`, `cat_points`, `score_player`). **Nie kopiuj wag do skryptów** - wcześniejsze
+  repliki rozjechały się z oryginałem (ME 9 vs 10, Copa 4,5 vs 5) i cicho zaniżały raporty.
+  Brak dopasowania parsera = twardy błąd (żadnych cichych fallbacków).
+
+- **check_parity.py** - bramka zgodności: liczy punkty wszystkich graczy silnikiem JS (node)
+  i Pythonem (`scoring_weights`) i porównuje. Odpalana w CI przed każdym deployem.
+
+- **build_league_split.py** - generuje pole `byLeague` (rozbicie 4 krajowych kategorii per liga)
+  z pola `detail`; waliduje, że sumy zgadzają się z `counts`. **Uruchamiaj po każdej zmianie
+  krajowych trofeów** - gracz z `counts.league` bez `byLeague` byłby liczony bez mnożnika ligi
+  (scorePlayer głośno ostrzega, a test smoke to blokuje).
 
 ## Pobieranie danych z Wikipedii
 
@@ -24,6 +33,10 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
 
 - **fetch_photos.py [`--size N`] [`--force`]** - dociąga brakujące zdjęcia do `public/img/<slug>.jpg`
   z API Wikipedii. Zdjęcia hostujemy lokalnie - hotlink do Wikimedia nie działa (rate limit + HTTP 400).
+  **Po pobraniu odpal `make_thumbs.py`.**
+
+- **make_thumbs.py [`--force`]** - generuje miniaturki awatarów (`public/img/thumb/<slug>.webp`, 208 px).
+  Strona używa miniaturek w tabeli/podium, oryginału tylko w lightboksie (13 MB -> ~1 MB transferu).
 
 - **download_photos.py** / **download_photos_retry.py** - starsze warianty pobierania zdjęć
   z URL-a zapisanego w polu `photo` (używane przy pierwszym self-hoście).
@@ -54,5 +67,8 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
 - **legacy_to_counts.py** - JEDNORAZOWO użyty przy migracji z modelu punktowego na `counts`.
 
 Uwaga: schemat punktacji (wagi) jest w `public/scoring.js` - to jedyne źródło prawdy.
-Przy zmianach wag zaktualizuj legendę w `public/index.html` i `README.md`
-(skrypty Pythona czytają wagi same, przez `scoring_weights.py`).
+Tabelę wag na `metodologia.html` i skrypty Pythona zasilają się z niego same
+(`<script src="scoring.js">` / `scoring_weights.py`). Przy zmianie wag ręcznie zaktualizuj tylko
+**prozę**: legendę w stopce `public/index.html`, opis w sekcji "Jak liczymy punkty"
+na `public/metodologia.html` (i tamtejsze karty "Co to zmieniło" - są zamrożone na 22.07.2026)
+oraz `README.md`. Podnieś też `?v=` przy `scoring.js` w obu plikach HTML.

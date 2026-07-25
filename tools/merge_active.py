@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Dopisuje pole `active` (true = piłkarz wciąż gra) do graczy w players.json.
-Wejście: JSON {"Nazwa": {"active": bool, "lastClub":..., "lastYears":...}, ...} (z fetch_active.py).
+Wejście: JSON {"Nazwa": {"active": bool, "lastClub":..., "lastYears":...}, ...}
+(status ustala się wg reguły z kroku 6 PROCEDURY-AKTUALIZACJI, na bazie artykułów Wikipedii).
 Dodaje active tylko gdy True (emeryci bez pola - render traktuje brak jako nieaktywny).
 Uzycie: python tools/merge_active.py public/data/players.json active.json [--dry-run]
 """

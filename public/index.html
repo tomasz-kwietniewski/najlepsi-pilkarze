@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Najlepsi piłkarze</title>
+<meta name="description" content="Ranking najlepszych piłkarzy wszech czasów: autorski system punktowy - trofea klubowe i reprezentacyjne, występy oraz gole ważone pozycją na boisku.">
+<link rel="canonical" href="https://najlepsipilkarze.tomaszkwietniewski.pl/">
+<meta property="og:title" content="Najlepsi piłkarze - ranking wszech czasów">
+<meta property="og:description" content="Autorski system punktowy: trofea, występy i gole ważone pozycją. 150 sklasyfikowanych piłkarzy.">
+<meta property="og:url" content="https://najlepsipilkarze.tomaszkwietniewski.pl/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
 <style>
   :root {
     --bg: #0e1116;
@@ -93,14 +100,11 @@
   .pos.DEF { background: var(--def); } .pos.MID { background: var(--mid); } .pos.FWD { background: var(--fwd); } .pos.GK { background: var(--gk); }
   .chev { color: var(--muted); transition: transform .15s; display: inline-block; margin-right: 11px; }
   tr.row.open .chev { transform: rotate(90deg); }
-  /* znacznik: dorobek trofeow jeszcze nie zweryfikowany wzgl. Wikipedii */
-  .wipdot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); opacity: .5; margin-left: 8px; vertical-align: middle; }
   /* znacznik: pilkarz wciaz AKTYWNY - pozycja moze sie jeszcze zmienic (zielona kropka "live") */
   .livedot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-left: 8px; vertical-align: middle; animation: livepulse 2.2s ease-out infinite; }
   @keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(53,196,107,.55); } 70% { box-shadow: 0 0 0 5px rgba(53,196,107,0); } 100% { box-shadow: 0 0 0 0 rgba(53,196,107,0); } }
   @media (prefers-reduced-motion: reduce) { .livedot { animation: none; } }
   .bd .activenote { margin-top: 10px; font-size: 12.5px; color: var(--accent); }
-  .bd .verifnote { margin-top: 12px; font-size: 12.5px; color: var(--muted); font-style: italic; }
 
   /* Breakdown */
   tr.detail td { padding: 0; background: #10151d; }
@@ -157,12 +161,6 @@
   .bd .detbox { margin: 2px 0 4px; }
   .bd .detline { font-size: 13.5px; line-height: 1.55; padding: 4px 0; border-bottom: 1px dashed #222a35; color: #cdd6e2; }
   .bd .detline b { color: var(--txt); font-weight: 650; }
-
-  .wip { margin-top: 30px; }
-  .wip h3 { font-size: 15px; }
-  .wip .note { color: var(--muted); font-size: 13.5px; margin: 2px 0 12px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chip { background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
 
   footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 40px; line-height: 1.7; }
   footer a { color: var(--accent); text-decoration: none; }
@@ -244,13 +242,13 @@
   <div id="podium" class="podium"></div>
 
   <div class="controls">
-    <input type="search" id="q" placeholder="Szukaj piłkarza...">
-    <div class="segs" id="posfilter">
-      <button data-pos="ALL" class="active">Wszyscy</button>
-      <button data-pos="GK">BR</button>
-      <button data-pos="DEF">OBR</button>
-      <button data-pos="MID">POM</button>
-      <button data-pos="FWD">NAP</button>
+    <input type="search" id="q" placeholder="Szukaj piłkarza..." aria-label="Szukaj piłkarza">
+    <div class="segs" id="posfilter" role="group" aria-label="Filtr pozycji">
+      <button data-pos="ALL" class="active" aria-pressed="true">Wszyscy</button>
+      <button data-pos="GK" aria-pressed="false">BR</button>
+      <button data-pos="DEF" aria-pressed="false">OBR</button>
+      <button data-pos="MID" aria-pressed="false">POM</button>
+      <button data-pos="FWD" aria-pressed="false">NAP</button>
     </div>
   </div>
 
@@ -259,24 +257,18 @@
       <table id="tbl">
         <thead>
           <tr>
-            <th class="num" data-sort="rank">#</th>
-            <th data-sort="name">Piłkarz</th>
-            <th data-sort="position"><span class="thfull">Pozycja</span><span class="thabbr">Poz</span></th>
-            <th class="num hide-sm" data-sort="appearances">Występy</th>
-            <th class="num hide-sm" data-sort="goals">Gole</th>
-            <th class="num" data-sort="total"><span class="thfull">Punkty</span><span class="thabbr">Pkt</span></th>
+            <th scope="col" class="num" data-sort="rank" tabindex="0">#</th>
+            <th scope="col" data-sort="name" tabindex="0">Piłkarz</th>
+            <th scope="col" data-sort="position" tabindex="0"><span class="thfull">Pozycja</span><span class="thabbr">Poz</span></th>
+            <th scope="col" class="num hide-sm" data-sort="appearances" tabindex="0">Występy</th>
+            <th scope="col" class="num hide-sm" data-sort="goals" tabindex="0">Gole</th>
+            <th scope="col" class="num" data-sort="total" tabindex="0"><span class="thfull">Punkty</span><span class="thabbr">Pkt</span></th>
           </tr>
         </thead>
         <tbody id="tbody"><tr><td colspan="6" class="loading">Wczytywanie danych...</td></tr></tbody>
       </table>
     </div>
   </div>
-
-  <section class="wip" id="wip" style="display:none">
-    <h3>W trakcie uzupełniania danych <span id="wipcount"></span></h3>
-    <p class="note">Ci piłkarze czekają na pełny dorobek (aktywni po 2010 albo nowo dodani). Po uzupełnieniu wskoczą do rankingu.</p>
-    <div class="chips" id="wipchips"></div>
-  </section>
 
   <a class="methodlink" href="metodologia.html">
     <strong>Metodologia i wagi lig →</strong>
@@ -289,10 +281,10 @@
   </footer>
 </div>
 
-<div id="lb"><img alt=""><div class="cap"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie piłkarza" tabindex="-1"><img alt=""><div class="cap"></div></div>
 
 <!-- przy zmianie wag w scoring.js podnies ?v= (cachebust silnika, jak przy players.json) -->
-<script src="scoring.js?v=2026-07-22"></script>
+<script src="scoring.js?v=2026-07-24"></script>
 <script>
 (function () {
   "use strict";
@@ -303,8 +295,10 @@
 
   function fmt(n) { return (Math.round(n * 10) / 10).toLocaleString("pl-PL"); }
 
-  // cachebust: po deploy dane sa aktualne od razu (inaczej przegladarka/CDN moze serwowac stary ranking)
-  fetch("data/players.json?v=" + Date.now())
+  // Wersja danych - PODNIES przy kazdej zmianie players.json (krok 8 procedury aktualizacji).
+  // Reczna wersja zamiast Date.now(): swiezosc po deployu bez wylaczania cache na zawsze.
+  var DATA_V = "2026-07-22";
+  fetch("data/players.json?v=" + DATA_V)
     .then(function (r) { return r.json(); })
     .then(function (data) {
       state.players = (data.players || []).map(function (p) {
@@ -334,11 +328,10 @@
 
     renderMeta(full);
     renderPodium(full);
-    renderWip();
 
     var view = full.filter(function (p) {
       if (state.pos !== "ALL" && p.position !== state.pos) return false;
-      if (state.q && p.name.toLowerCase().indexOf(state.q.toLowerCase()) < 0) return false;
+      if (state.q && fold(p.name).indexOf(fold(state.q)) < 0) return false;
       return true;
     });
     view.sort(function (a, b) {
@@ -356,10 +349,11 @@
       var rk = rankOf[p.name];
       var tr = document.createElement("tr");
       tr.className = "row";
+      tr.tabIndex = 0;                         // rozwijanie takze z klawiatury (Enter/spacja)
+      tr.setAttribute("aria-expanded", "false");
       tr.innerHTML =
         '<td class="num rank ' + (rk <= 3 ? "top" : "") + '">' + rk + '</td>' +
-        '<td class="name"><span class="ncell"><span class="chev">▶</span>' + avatarHtml(p, "rowav", 80) + esc(p.name) +
-          (isVerified(p) ? "" : '<span class="wipdot" title="Dorobek trofeów w trakcie weryfikacji"></span>') +
+        '<td class="name"><span class="ncell"><span class="chev">▶</span>' + avatarHtml(p, "rowav") + esc(p.name) +
           (isActive(p) ? '<span class="livedot" title="Wciąż aktywny - pozycja może się jeszcze zmienić"></span>' : "") + '</span></td>' +
         '<td><span class="pos ' + p.position + '"><span class="full">' + POS_LABEL[p.position] + '</span><span class="abbr">' + POS_SHORT[p.position] + '</span></span></td>' +
         '<td class="num hide-sm">' + p.appearances + '</td>' +
@@ -369,10 +363,15 @@
       det.className = "detail";
       det.style.display = "none";
       det.innerHTML = '<td colspan="6">' + breakdownHtml(p) + '</td>';
-      tr.addEventListener("click", function () {
+      function toggle() {
         var open = det.style.display !== "none";
         det.style.display = open ? "none" : "";
         tr.classList.toggle("open", !open);
+        tr.setAttribute("aria-expanded", String(!open));
+      }
+      tr.addEventListener("click", toggle);
+      tr.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
       });
       tb.appendChild(tr);
       tb.appendChild(det);
@@ -386,6 +385,7 @@
     document.querySelectorAll("thead th[data-sort]").forEach(function (th) {
       var active = state.sortKey === th.dataset.sort;
       th.classList.toggle("sorted", active);
+      th.setAttribute("aria-sort", active ? (state.sortDir < 0 ? "descending" : "ascending") : "none");
       var arr = th.querySelector(".arr");
       if (!arr) { arr = document.createElement("span"); arr.className = "arr"; th.appendChild(arr); }
       arr.textContent = active ? (state.sortDir < 0 ? "▼" : "▲") : "▾";
@@ -437,7 +437,6 @@
     s.categories.forEach(function (c) {
       rows += liRow(c.label, c.points, counts ? derivation(c.key, counts[c.key], p.raw) : "");
     });
-    var note = (p.raw && p.raw.style === "legacy") ? '<div class="src">Punktacja przeniesiona z pierwotnego arkusza (2010).</div>' : "";
     var src = p.source ? '<div class="src">Źródło: <a href="' + esc(p.source) + '" target="_blank" rel="noopener">Wikipedia</a></div>' : "";
     return '<div class="bd">' +
            '<div class="bd-head">' + avatarHtml(p, "avatar") +
@@ -446,9 +445,8 @@
              'razem <span class="hsum">' + fmt(s.total) + '</span> pkt</div></div></div>' +
            '<h4>Rozbicie punktów</h4>' +
            '<div class="grid">' + rows + '</div>' + detailHtml(p) +
-           (isVerified(p) ? "" : '<div class="verifnote">Dorobek trofeów jeszcze nie zweryfikowany wg Wikipedii - liczby mogą się zmienić po weryfikacji.</div>') +
            (isActive(p) ? '<div class="activenote">● Piłkarz wciąż aktywny - jego dorobek (a więc i pozycja w rankingu) może się jeszcze zmienić.</div>' : "") +
-           note + src + '</div>';
+           src + '</div>';
   }
 
   // Szczegolowe trofea z latami (jesli zebrane): p.raw.detail = { categoryKey: ["Klub: 1999, 2005", ...] }
@@ -469,11 +467,9 @@
 
   function renderMeta(full) {
     var verified = state.players.filter(isVerified).length;
-    var wip = state.players.filter(function (p) { return !p.complete; }).length;
     var active = state.players.filter(isActive).length;
     var parts = [full.length + " sklasyfikowanych"];
     if (verified) parts.push(verified + " z pełnym dorobkiem trofeów");
-    if (wip) parts.push('<a href="#wip">reszta w uzupełnianiu</a>');
     if (active) parts.push('<span class="livedot" style="animation:none;margin:0 4px 0 0"></span>' + active + ' wciąż aktywnych (mogą zmienić pozycję)');
     parts.push("sortuj klikając nagłówek kolumny");
     document.getElementById("meta").innerHTML = parts.join(" · ");
@@ -494,35 +490,28 @@
     }).join("");
   }
 
-  function renderWip() {
-    var wip = state.players.filter(function (p) { return !p.complete; });
-    var sec = document.getElementById("wip");
-    if (!wip.length) { sec.style.display = "none"; return; }
-    sec.style.display = "";
-    document.getElementById("wipcount").textContent = "(" + wip.length + ")";
-    document.getElementById("wipchips").innerHTML = wip
-      .slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
-      .map(function (p) { return '<span class="chip">' + esc(p.name) + '</span>'; }).join("");
-  }
-
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  // Wikimedia pozwala zamowic dowolny rozmiar miniatury zmieniajac "NNNpx-" w URL.
-  function sizedPhoto(url, size) {
-    if (!url) return url;
-    if (url.indexOf("/thumb/") >= 0) return url.replace(/\/\d+px-([^\/]+)$/, "/" + size + "px-$1");
-    var file = url.substring(url.lastIndexOf("/") + 1);
-    if (url.indexOf("/commons/") >= 0) return url.replace("/commons/", "/commons/thumb/") + "/" + size + "px-" + file;
-    if (url.indexOf("/en/") >= 0) return url.replace("/en/", "/en/thumb/") + "/" + size + "px-" + file;
-    return url;
+  // Folding diakrytykow do wyszukiwania: "modric" znajdzie "Modrić", "muller" - "Müllera".
+  // NFD rozklada znaki na baze+akcent; "ł" sie nie rozklada, wiec mapowane osobno (jak w tools/).
+  function fold(s) {
+    return String(s).toLowerCase().replace(/ł/g, "l")
+      .normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
-  function avatarHtml(p, cls, size) {
+
+  // Awatary: miniaturka WebP z img/thumb/ (tools/make_thumbs.py); lightbox dostaje oryginal.
+  function thumbUrl(photo) {
+    return photo.replace(/^img\//, "img/thumb/").replace(/\.(jpe?g|png)$/i, ".webp");
+  }
+  function avatarHtml(p, cls) {
     var photo = p.raw && p.raw.photo, initial = esc(p.name.charAt(0));
+    var dim = cls === "rowav" ? 34 : 104;   // width/height = brak skoku layoutu przy dogrywaniu
     if (photo) {
-      return '<img class="' + cls + '" loading="lazy" alt="' + esc(p.name) +
-        '" src="' + esc(sizedPhoto(photo, size || 200)) + '" data-full="' + esc(sizedPhoto(photo, 700)) +
+      return '<img class="' + cls + '" loading="lazy" width="' + dim + '" height="' + dim +
+        '" alt="' + esc(p.name) +
+        '" src="' + esc(thumbUrl(photo)) + '" data-full="' + esc(photo) +
         '" data-name="' + esc(p.name) + '" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'' +
-        cls + ' avatar-ph\',textContent:\'' + initial + '\'}))">';
+        cls + ' avatar-ph\',textContent:this.dataset.ph}))" data-ph="' + initial + '">';
     }
     return '<div class="' + cls + ' avatar-ph">' + initial + '</div>';
   }
@@ -531,30 +520,48 @@
   document.getElementById("posfilter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     state.pos = b.dataset.pos;
-    [].forEach.call(this.querySelectorAll("button"), function (x) { x.classList.toggle("active", x === b); });
+    [].forEach.call(this.querySelectorAll("button"), function (x) {
+      x.classList.toggle("active", x === b);
+      x.setAttribute("aria-pressed", String(x === b));
+    });
     render();
   });
   document.querySelectorAll("thead th[data-sort]").forEach(function (th) {
-    th.addEventListener("click", function () {
+    function sortBy() {
       var k = th.dataset.sort;
       if (state.sortKey === k) state.sortDir *= -1;
       else { state.sortKey = k; state.sortDir = (k === "name" || k === "position") ? 1 : -1; }
       render();
+    }
+    th.addEventListener("click", sortBy);
+    th.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortBy(); }
     });
   });
 
-  // Lightbox: klik w zdjecie powieksza (i nie rozwija wiersza)
+  // Lightbox: klik w zdjecie powieksza (i nie rozwija wiersza); Esc lub klik zamyka,
+  // fokus wraca do elementu sprzed otwarcia
   var lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".cap");
+  var lbReturnFocus = null;
+  function closeLb() {
+    if (!lb.classList.contains("open")) return;
+    lb.classList.remove("open"); lbImg.src = ""; lbImg.alt = "";
+    if (lbReturnFocus && lbReturnFocus.focus) lbReturnFocus.focus();
+    lbReturnFocus = null;
+  }
   document.addEventListener("click", function (e) {
     var img = e.target.closest && e.target.closest("img.avatar");
     if (img && img.dataset.full) {
       e.stopPropagation();
-      lbImg.src = img.dataset.full; lbCap.textContent = img.dataset.name || "";
+      lbReturnFocus = document.activeElement;
+      lbImg.src = img.dataset.full; lbImg.alt = img.dataset.name || "";
+      lbCap.textContent = img.dataset.name || "";
       lb.classList.add("open");
+      lb.focus();
     }
   }, true);
-  lb.addEventListener("click", function () { lb.classList.remove("open"); lbImg.src = ""; });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { lb.classList.remove("open"); lbImg.src = ""; } });
+  lb.addEventListener("click", closeLb);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
 })();
 </script>
 </body>

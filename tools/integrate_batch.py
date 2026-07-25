@@ -32,16 +32,12 @@ players = [p for i,p in enumerate(players) if i not in remove]
 db["players"] = players
 json.dump(db, open(os.path.join(ROOT,"public/data/players.json"),"w",encoding="utf-8"), ensure_ascii=False, indent=2)
 
-W={"wc":{"win":12,"final":8,"semi":6},"euro":{"win":9,"final":7,"semi":5},"copa":{"win":4.5,"final":3.5,"semi":2.5},
-   "league":5,"natCup":3,"leagueCup":1,"natSupercup":1,"ucl":{"win":8,"final":5},"uefa":{"win":5,"final":3},
-   "conference":{"win":2.5,"final":1.5},"euroSupercup":2,"intercontinental":2,
-   "ballon":{"first":5,"second":3,"third":1},"fifa":{"first":5,"second":3,"third":1}}
-GD={"GK":17,"DEF":3,"MID":8,"FWD":17}
-def cp(k,v):
-    w=W[k]; return (v or 0)*w if isinstance(w,(int,float)) else (sum((v.get(pl,0)or 0)*w[pl] for pl in w) if isinstance(v,dict) else 0)
+# wagi ze scoring.js przez scoring_weights - wczesniejsza lokalna kopia zdazyla sie rozjechac
+# (euro 9 vs 10, copa 4.5 vs 5) i cicho zanizala wypisywany ranking
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scoring_weights import score_player
 def tot(p):
-    t=p.get("appearances",0)/35+p.get("goals",0)/GD[p["position"]]
-    return t+(sum(p["pts"].values()) if p.get("style")=="legacy" else sum(cp(k,p["counts"].get(k)) for k in W))
+    return sum(p["pts"].values())+p.get("appearances",0)/35+p.get("goals",0)/{"GK":17,"DEF":3,"MID":8,"FWD":17}[p["position"]] if p.get("style")=="legacy" else score_player(p)
 comp=sorted([p for p in players if p.get("dataComplete")],key=tot,reverse=True)
 print(f"Podmieniono {replaced}, dodano {added}. Razem {len(players)}, sklasyfikowanych {len(comp)}, WIP {sum(1 for p in players if not p.get('dataComplete'))}")
 bn={norm(e['name']) for e in batch}

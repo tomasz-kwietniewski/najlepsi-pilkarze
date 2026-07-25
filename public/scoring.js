@@ -101,7 +101,14 @@
       } else if (NATIONAL_KEYS[key] && p.byLeague && p.byLeague[key]) {
         pts = nationalPoints(key, p.byLeague[key]);  // rozbicie per liga x mnoznik
       } else {
-        pts = pointsForCount(key, p.counts ? p.counts[key] : 0);  // fallback: plaska waga
+        // Fallback: plaska waga BEZ mnoznika ligi. Dla krajowych kategorii z niezerowym
+        // licznikiem to prawie na pewno brak danych (byLeague) - glosne ostrzezenie,
+        // zeby nowy gracz nie dostal po cichu pelnych 5 pkt za mistrzostwo.
+        if (NATIONAL_KEYS[key] && p.counts && p.counts[key] && typeof console !== "undefined") {
+          console.warn("scoring: '" + (p.name || "?") + "' ma counts." + key +
+            " bez byLeague - liczone bez mnoznika ligi (uruchom tools/build_league_split.py)");
+        }
+        pts = pointsForCount(key, p.counts ? p.counts[key] : 0);
       }
       trophyPts += pts;
       categories.push({ key: key, label: CATEGORIES[i].label, points: pts });

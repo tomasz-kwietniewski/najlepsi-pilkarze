@@ -30,14 +30,28 @@ def load_weights(path=None):
 
 
 def load_league_mult(path=None):
-    """Mnoznik sily ligi z scoring.js (klucze juz w cudzyslowach: "Anglia": 1.0)."""
+    """Mnoznik sily ligi z scoring.js (klucze juz w cudzyslowach: "Anglia": 1.0).
+    Brak dopasowania = twardy blad. Ciche {} oznaczaloby liczenie bez mnoznika."""
     src = open(path or _SCORING_JS, encoding="utf-8").read()
     m = re.search(r"var\s+LEAGUE_MULT\s*=\s*(\{.*?\n\s*\});", src, re.S)
     if not m:
-        return {}
+        raise RuntimeError("Nie znaleziono obiektu LEAGUE_MULT w scoring.js")
     body = re.sub(r"//[^\n]*", "", m.group(1))
     body = re.sub(r",(\s*[}\]])", r"\1", body)
     return json.loads(body)
+
+
+def load_trophy_keys(path=None):
+    """Lista kategorii trofeow z tablicy CATEGORIES w scoring.js (kolejnosc zachowana).
+    Czytana z pliku zamiast recznej kopii - nowa kategoria w JS nie moze zginac po cichu."""
+    src = open(path or _SCORING_JS, encoding="utf-8").read()
+    m = re.search(r"var\s+CATEGORIES\s*=\s*\[(.*?)\n\s*\];", src, re.S)
+    if not m:
+        raise RuntimeError("Nie znaleziono tablicy CATEGORIES w scoring.js")
+    keys = re.findall(r'key:\s*"([A-Za-z]+)"', m.group(1))
+    if not keys:
+        raise RuntimeError("Tablica CATEGORIES w scoring.js jest pusta lub zmienila format")
+    return keys
 
 
 WEIGHTS = load_weights()
@@ -65,8 +79,7 @@ def cat_points(key, val):
     return sum((val.get(p, 0) or 0) * wt for p, wt in w.items())
 
 
-TROPHY_KEYS = ["wc", "euro", "copa", "league", "natCup", "leagueCup", "natSupercup",
-               "ucl", "uefa", "conference", "euroSupercup", "intercontinental", "ballon", "fifa"]
+TROPHY_KEYS = load_trophy_keys()
 
 
 def score_player(p):
