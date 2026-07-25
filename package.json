@@ -3,7 +3,9 @@
   "private": true,
   "description": "Ranking najlepszych pilkarzy - statyczna strona (GitHub Pages)",
   "scripts": {
-    "test": "node test/scoring.test.js",
+    "test": "node test/scoring.test.js && python test/tools.test.py && python tools/check_parity.py",
+    "test:js": "node test/scoring.test.js",
+    "test:py": "python test/tools.test.py",
     "parity": "python tools/check_parity.py"
   }
 }

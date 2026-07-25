@@ -164,6 +164,8 @@ oraz **zdjęcie** (zdjęcia hostujemy lokalnie w `public/img/`, hotlink do Wikim
 python tools/add_players.py public/data/players.json tmp/nowi.json --dry-run  # walidacja + raport
 python tools/add_players.py public/data/players.json tmp/nowi.json            # wpięcie
 python tools/build_league_split.py                     # byLeague dla nowych (mnożnik ligi!)
+python tools/fetch_sources.py                          # brakujące linki do Wikipedii (dry-run)
+python tools/fetch_sources.py --apply                  # ...po przejrzeniu propozycji
 python tools/fetch_photos.py                           # zdjęcia dla brakujących
 python tools/make_thumbs.py                            # miniaturki awatarów
 ```
@@ -179,9 +181,11 @@ Bez `build_league_split.py` nowy gracz z krajowymi trofeami byłby liczony **bez
 ## Krok 8. Weryfikacja i publikacja
 
 ```bash
+npm test                                               # wszystkie bramki naraz (JS + Python + parity)
+# albo osobno:
 node test/scoring.test.js                              # testy punktacji + smoke na players.json
+python test/tools.test.py                              # walidacje narzędzi + integralność danych
 python tools/check_parity.py                           # zgodność punktacji JS vs Python
-python -c "import json;d=json.load(open('public/data/players.json',encoding='utf-8'));print(len(d['players']))"
 ```
 
 **Podnieś wersję danych**: w `public/index.html` zmienna `DATA_V` (przy `fetch("data/players.json...")`)
@@ -209,8 +213,11 @@ Na koniec zaktualizuj `README.md` (liczba graczy, czołówka, data aktualizacji)
 2. `merge_caps.py` odrzuca `natApp > appearances` i spadek liczby występów w kadrze.
 3. `test/scoring.test.js` pilnuje punktacji + smoke na realnych danych (każde krajowe trofeum
    musi mieć `byLeague`, sumy `byLeague` == `counts`, każdy gracz liczy się bez błędu).
-4. `tools/check_parity.py` porównuje punktację JS vs Python dla wszystkich graczy.
-5. **CI**: workflow `deploy-pages.yml` odpala bramki 3-4 przed KAŻDYM deployem (i na każdym PR);
+4. `test/tools.test.py` pilnuje walidacji narzędzi (formaty `detail`, mapowanie klub->liga,
+   parser wag) oraz integralności danych: każdy gracz ma `source`, źródła są unikalne,
+   każde zdjęcie ma miniaturkę, `natApp <= appearances`.
+5. `tools/check_parity.py` porównuje punktację JS vs Python dla wszystkich graczy.
+6. **CI**: workflow `deploy-pages.yml` odpala bramki 3-5 przed KAŻDYM deployem (i na każdym PR);
    czerwony test = brak publikacji.
 6. Wagi są **wyłącznie** w `public/scoring.js`; skrypty Pythona czytają je przez
    `tools/scoring_weights.py`, strona metodologii przez `<script src="scoring.js">`.

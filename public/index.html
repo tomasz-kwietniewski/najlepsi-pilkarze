@@ -295,9 +295,45 @@
 
   function fmt(n) { return (Math.round(n * 10) / 10).toLocaleString("pl-PL"); }
 
+  // ===== Stan widoku w adresie URL =====
+  // Filtr, sortowanie i szukana fraza zapisuja sie w ?pos=&sort=&dir=&q=, zeby dalo sie
+  // wyslac komus konkretny widok ("obroncy wg goli") i zeby cofniecie przegladarki dzialalo.
+  var SORT_KEYS = { rank: 1, name: 1, position: 1, appearances: 1, goals: 1, total: 1 };
+  function readUrl() {
+    var u = new URLSearchParams(location.search);
+    var pos = (u.get("pos") || "ALL").toUpperCase();
+    if (!POS_LABEL[pos] && pos !== "ALL") pos = "ALL";
+    var sort = u.get("sort");
+    if (!SORT_KEYS[sort]) sort = "total";
+    state.pos = pos;
+    state.sortKey = sort;
+    state.sortDir = u.get("dir") === "asc" ? 1 : -1;
+    state.q = u.get("q") || "";
+  }
+  function writeUrl(push) {
+    var u = new URLSearchParams();
+    if (state.pos !== "ALL") u.set("pos", state.pos);
+    if (state.q) u.set("q", state.q);
+    if (state.sortKey !== "total") u.set("sort", state.sortKey);
+    if (state.sortDir === 1) u.set("dir", "asc");
+    var qs = u.toString();
+    var url = location.pathname + (qs ? "?" + qs : "");
+    history[push ? "pushState" : "replaceState"](null, "", url);
+  }
+  // Odtworzenie widoku z URL w kontrolkach (po wejsciu z linku i po Wstecz/Dalej).
+  function syncControls() {
+    document.getElementById("q").value = state.q;
+    [].forEach.call(document.querySelectorAll("#posfilter button"), function (b) {
+      var on = b.dataset.pos === state.pos;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  }
+  readUrl();
+
   // Wersja danych - PODNIES przy kazdej zmianie players.json (krok 8 procedury aktualizacji).
   // Reczna wersja zamiast Date.now(): swiezosc po deployu bez wylaczania cache na zawsze.
-  var DATA_V = "2026-07-22";
+  var DATA_V = "2026-07-25";
   fetch("data/players.json?v=" + DATA_V)
     .then(function (r) { return r.json(); })
     .then(function (data) {
@@ -309,6 +345,7 @@
           complete: p.dataComplete !== false, source: p.source || ""
         };
       });
+      syncControls();
       render();
     })
     .catch(function (e) {
@@ -516,14 +553,16 @@
     return '<div class="' + cls + ' avatar-ph">' + initial + '</div>';
   }
 
-  document.getElementById("q").addEventListener("input", function (e) { state.q = e.target.value; render(); });
+  // Wpisywanie w szukajke tylko podmienia adres (replaceState) - inaczej kazda litera
+  // wpadalaby osobno do historii i Wstecz trzeba by klikac kilkanascie razy.
+  document.getElementById("q").addEventListener("input", function (e) {
+    state.q = e.target.value; writeUrl(false); render();
+  });
   document.getElementById("posfilter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     state.pos = b.dataset.pos;
-    [].forEach.call(this.querySelectorAll("button"), function (x) {
-      x.classList.toggle("active", x === b);
-      x.setAttribute("aria-pressed", String(x === b));
-    });
+    syncControls();
+    writeUrl(true);
     render();
   });
   document.querySelectorAll("thead th[data-sort]").forEach(function (th) {
@@ -531,6 +570,7 @@
       var k = th.dataset.sort;
       if (state.sortKey === k) state.sortDir *= -1;
       else { state.sortKey = k; state.sortDir = (k === "name" || k === "position") ? 1 : -1; }
+      writeUrl(true);
       render();
     }
     th.addEventListener("click", sortBy);
@@ -562,6 +602,12 @@
   }, true);
   lb.addEventListener("click", closeLb);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+
+  // Wstecz/Dalej przywraca widok zapisany w adresie
+  window.addEventListener("popstate", function () {
+    readUrl(); syncControls();
+    if (state.players.length) render();
+  });
 })();
 </script>
 </body>
