@@ -1,0 +1,9 @@
+{
+  "name": "najlepsi-pilkarze",
+  "private": true,
+  "description": "Ranking najlepszych pilkarzy - statyczna strona (GitHub Pages)",
+  "scripts": {
+    "test": "node test/scoring.test.js",
+    "parity": "python tools/check_parity.py"
+  }
+}

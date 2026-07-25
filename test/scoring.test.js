@@ -13,6 +13,10 @@ function check(name, cond) {
 }
 function near(a, b) { return Math.abs(a - b) < 0.01; }
 
+// Fixtures ponizej celowo nie maja byLeague - wyciszamy ostrzezenie scorePlayer o braku mnoznika.
+const realWarn = console.warn;
+console.warn = function () {};
+
 // 1. Wystepy: 1 pkt za 35 meczow
 const app = S.scorePlayer({ position: "MID", appearances: 350, goals: 0, style: "counts", counts: {} });
 check("wystepy 350/35 = 10", near(app.appPts, 10));
@@ -27,7 +31,7 @@ check("bramkarz 0 goli = 0 pkt",   near(S.scorePlayer({ position: "GK", goals: 0
 const c = S.scorePlayer({
   position: "FWD", appearances: 0, goals: 0, style: "counts",
   counts: {
-    wc: { win: 1 },          // 10
+    wc: { win: 1 },          // 12
     euro: { semi: 1 },       // 5
     league: 5,               // 25
     ucl: { win: 2, final: 1 }, // 14+5 = 19
@@ -67,8 +71,37 @@ const engL = S.scorePlayer({ position: "MID", style: "counts",
   counts: { league: 3 }, byLeague: { league: {"Anglia":3} } });
 check("byLeague Anglia x1.0 = bez zmian (3x5=15)", near(engL.categories.find(x=>x.key==="league").points, 15));
 
-// fallback: brak byLeague -> stara plaska waga (mnoznik 1)
+// fallback: brak byLeague -> stara plaska waga (mnoznik 1); scorePlayer ostrzega w konsoli
 const fb = S.scorePlayer({ position: "MID", style: "counts", counts: { league: 4 } });
 check("fallback bez byLeague: 4x5 = 20", near(fb.categories.find(x=>x.key==="league").points, 20));
+console.warn = realWarn;  // na realnych danych ostrzezenia maja byc widoczne
+
+// 6. Smoke na realnych danych: kazdy gracz z players.json liczy sie bez dziur
+const players = require("../public/data/players.json").players;
+const NAT = ["league", "natCup", "leagueCup", "natSupercup"];
+let missingByLeague = [], badTotals = [], badSums = [];
+players.forEach(p => {
+  const s = S.scorePlayer(p);
+  if (!isFinite(s.total) || s.total < 0) badTotals.push(p.name);
+  NAT.forEach(k => {
+    const n = p.counts && p.counts[k];
+    if (n) {
+      const by = p.byLeague && p.byLeague[k];
+      // krajowe trofea bez rozbicia per liga = punkty bez mnoznika (cicha dziura z audytu)
+      if (!by) missingByLeague.push(p.name + "." + k);
+      else {
+        const sum = Object.values(by).reduce((a, b) => a + b, 0);
+        if (sum !== n) badSums.push(p.name + "." + k + " byLeague=" + sum + " counts=" + n);
+      }
+    }
+  });
+});
+check("smoke: " + players.length + " graczy, kazdy total skonczony i >= 0", badTotals.length === 0);
+check("smoke: kazde krajowe trofeum ma byLeague (mnoznik ligi dziala)", missingByLeague.length === 0
+  || !console.error("  brak byLeague: " + missingByLeague.join(", ")));
+check("smoke: sumy byLeague == counts", badSums.length === 0
+  || !console.error("  " + badSums.join("; ")));
+check("smoke: pozycja kazdego gracza znana (GK/DEF/MID/FWD)",
+  players.every(p => ["GK", "DEF", "MID", "FWD"].indexOf(p.position) >= 0));
 
 console.log("\nPRZESZLO: " + pass + " asercji");

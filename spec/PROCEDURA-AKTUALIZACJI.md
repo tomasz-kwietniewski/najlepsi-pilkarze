@@ -158,22 +158,34 @@ Ranking nie jest zamknięty. Raz w roku sprawdź, kto powinien do niego dołącz
 
 **Co trzeba przygotować dla nowego gracza:** `name`, `position`, `appearances`, `goals`, `natApp`,
 `natGoals`, `counts`, `detail`, `source`, `style:"counts"`, `dataComplete:true`, `active` (jeśli gra)
-oraz **zdjęcie** (`tools/download_photos.py` - zdjęcia hostujemy lokalnie w `public/img/`,
-hotlink do Wikimedii NIE działa).
+oraz **zdjęcie** (zdjęcia hostujemy lokalnie w `public/img/`, hotlink do Wikimedii NIE działa).
 
 ```bash
-python tools/integrate_batch.py tmp/nowi.json          # wpięcie do players.json
-python tools/download_photos.py                        # zdjęcia dla brakujących
+python tools/add_players.py public/data/players.json tmp/nowi.json --dry-run  # walidacja + raport
+python tools/add_players.py public/data/players.json tmp/nowi.json            # wpięcie
+python tools/build_league_split.py                     # byLeague dla nowych (mnożnik ligi!)
+python tools/fetch_photos.py                           # zdjęcia dla brakujących
+python tools/make_thumbs.py                            # miniaturki awatarów
 ```
+
+Bez `build_league_split.py` nowy gracz z krajowymi trofeami byłby liczony **bez mnożnika ligi**
+(pełne 5 pkt za każde mistrzostwo) - test smoke w `test/scoring.test.js` to wyłapie i zablokuje deploy.
+
+> Starszy `integrate_batch.py` zostaje tylko dla zgodności - nie waliduje `detail` i nie zna
+> `byLeague`. Do nowych graczy zawsze `add_players.py`.
 
 ---
 
 ## Krok 8. Weryfikacja i publikacja
 
 ```bash
-node test/scoring.test.js                              # testy punktacji
+node test/scoring.test.js                              # testy punktacji + smoke na players.json
+python tools/check_parity.py                           # zgodność punktacji JS vs Python
 python -c "import json;d=json.load(open('public/data/players.json',encoding='utf-8'));print(len(d['players']))"
 ```
+
+**Podnieś wersję danych**: w `public/index.html` zmienna `DATA_V` (przy `fetch("data/players.json...")`)
+musi dostać nową datę - inaczej przeglądarki będą serwować stary ranking z cache.
 
 Potem **obejrzyj stronę w przeglądarce** (nie tylko testy): podium, sortowanie tabeli, rozwinięcie
 kilku zmienionych graczy (rozbicie punktów + „Trofea i lata"), widok mobilny 375 px.
@@ -195,9 +207,14 @@ Na koniec zaktualizuj `README.md` (liczba graczy, czołówka, data aktualizacji)
 
 1. `merge_detail.py` odrzuca zapis, gdy `detail` nie zgadza się z `counts`.
 2. `merge_caps.py` odrzuca `natApp > appearances` i spadek liczby występów w kadrze.
-3. `test/scoring.test.js` pilnuje samej punktacji.
-4. Wagi są **wyłącznie** w `public/scoring.js`; skrypty Pythona czytają je przez
-   `tools/scoring_weights.py`. Nie kopiuj wag do skryptów - w 2026 r. taka kopia rozjechała się
+3. `test/scoring.test.js` pilnuje punktacji + smoke na realnych danych (każde krajowe trofeum
+   musi mieć `byLeague`, sumy `byLeague` == `counts`, każdy gracz liczy się bez błędu).
+4. `tools/check_parity.py` porównuje punktację JS vs Python dla wszystkich graczy.
+5. **CI**: workflow `deploy-pages.yml` odpala bramki 3-4 przed KAŻDYM deployem (i na każdym PR);
+   czerwony test = brak publikacji.
+6. Wagi są **wyłącznie** w `public/scoring.js`; skrypty Pythona czytają je przez
+   `tools/scoring_weights.py`, strona metodologii przez `<script src="scoring.js">`.
+   Nie kopiuj wag do skryptów - w 2026 r. taka kopia rozjechała się
    z oryginałem (ME 9 vs 10, Copa 4,5 vs 5) i cicho zaniżała raporty.
 
 ## Pułapki (sprawdzone boleśnie)

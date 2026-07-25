@@ -4,11 +4,15 @@ name: Deploy na GitHub Pages
 # Można też uruchomić ręcznie (Actions -> Run workflow).
 # Nie wymaga żadnych sekretów - GitHub sam autoryzuje deploy tokenem OIDC.
 #
+# Bramka jakości: job "test" (testy punktacji + parity JS/Python + spójność danych)
+# musi przejść ZANIM cokolwiek trafi na Pages. Na pull_request odpalają się same testy.
+#
 # Wersje akcji zweryfikowane z oficjalnym starter workflow GitHuba (actions/starter-workflows).
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 # Uprawnienia wymagane przez deploy Pages (token do publikacji).
@@ -23,7 +27,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Testy punktacji (JS) + smoke na players.json
+        run: node test/scoring.test.js
+
+      - name: Parity JS vs Python + walidacja wag
+        run: python3 tools/check_parity.py
+
   deploy:
+    if: github.event_name != 'pull_request'
+    needs: test
     runs-on: ubuntu-latest
     environment:
       name: github-pages

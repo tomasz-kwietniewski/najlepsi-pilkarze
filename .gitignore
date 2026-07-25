@@ -21,5 +21,9 @@ docs/
 __pycache__/
 *.pyc
 
+# Robocze pliki procedury aktualizacji (fetch_wiki, delta.json, nowi.json).
+# Bez tego wpisu "git add -A" z kroku 8 wciagnalby je do publicznego repo.
+tmp/
+
 # Artefakty weryfikacji w przegladarce (Playwright MCP).
 .playwright-mcp/

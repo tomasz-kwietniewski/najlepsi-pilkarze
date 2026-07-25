@@ -170,7 +170,9 @@ def main():
 
     print("\n=== ROZBIEZNOSCI vs players.json (gracze W rankingu) ===")
     diffs, delta_total = 0, 0.0
-    W = {"first": 5, "second": 3, "third": 1}
+    # wagi podium ze scoring.js (przez scoring_weights) - nie kopiuj ich tutaj
+    from scoring_weights import WEIGHTS
+    W = WEIGHTS["ballon"]  # ballon i fifa maja te same wagi 1./2./3.
     for target, t in sorted(tally.items()):
         p = by.get(norm(target))
         if not p:
