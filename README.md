@@ -70,7 +70,8 @@ po akceptacji; nowych typujemy m.in. z podiów Złotej Piłki i The Best z ostat
 
 Ranking jest odświeżany po każdym dużym turnieju i po nagrodach indywidualnych - krok po kroku
 opisuje to [`spec/PROCEDURA-AKTUALIZACJI.md`](spec/PROCEDURA-AKTUALIZACJI.md).
-**Stan: 21 lipca 2026** (po MŚ 2026), 150 piłkarzy.
+**Stan: 25 lipca 2026** (dane po MŚ 2026), 150 piłkarzy - każdy z linkiem do swojego artykułu
+na Wikipedii, widocznym po rozwinięciu wiersza.
 
 ## Co widać na stronie
 
@@ -82,6 +83,10 @@ opisuje to [`spec/PROCEDURA-AKTUALIZACJI.md`](spec/PROCEDURA-AKTUALIZACJI.md).
   - **"Trofea i lata"** - przy każdej kategorii kluby i lata zdobycia (rok = zakończenie sezonu),
     tylko z czołowych lig; przegrane finały oznaczone.
 - **Zielona pulsująca kropka** przy piłkarzach wciąż aktywnych - ich pozycja może się jeszcze zmienić.
+- **Widok w adresie** - filtr, sortowanie i szukana fraza zapisują się w URL (`?pos=DEF&sort=goals`),
+  więc da się wysłać komuś konkretny widok, a przycisk Wstecz działa jak trzeba.
+- **Obsługa klawiaturą** - sortowanie i rozwijanie wierszy działa bez myszy; szukajka ignoruje
+  znaki diakrytyczne ("modric" znajdzie Modricia).
 - **Widok mobilny** - na telefonie ranking mieści się bez poziomego przewijania: tabela pokazuje
   kluczowe kolumny (piłkarz, pozycja, punkty), a występy i gole widać po rozwinięciu wiersza; podium
   i filtry są dopasowane do wąskiego ekranu.
@@ -90,17 +95,27 @@ opisuje to [`spec/PROCEDURA-AKTUALIZACJI.md`](spec/PROCEDURA-AKTUALIZACJI.md).
 
 Czysta strona statyczna, bez serwera i bazy. Trzy warstwy:
 - `public/data/players.json` - dane każdego piłkarza. Pola: `name`, `position`, `appearances`, `goals`,
-  `counts` (liczby trofeów wg kategorii), `detail` (trofea i lata per klub), `natApp`/`natGoals`
-  (występy i gole w reprezentacji - klub liczony jako różnica), `active` (czy wciąż gra), `photo`, `source`.
+  `counts` (liczby trofeów wg kategorii), `byLeague` (rozbicie krajowych trofeów per liga - stąd
+  mnożnik siły ligi), `detail` (trofea i lata per klub), `natApp`/`natGoals` (występy i gole
+  w reprezentacji - klub liczony jako różnica), `active` (czy wciąż gra), `photo`, `source`.
 - `public/scoring.js` - reguły punktacji (jedno źródło prawdy; zmiana wagi = jedna liczba).
-- `public/index.html` - interaktywny raport.
+  Czytają go zarówno obie strony HTML, jak i skrypty Pythona - nigdzie nie ma kopii wag.
+- `public/index.html` - interaktywny raport. `public/img/thumb/` - miniaturki awatarów w WebP
+  (strona ładuje je zamiast oryginałów: ~1 MB zamiast 13 MB; pełne zdjęcie tylko w powiększeniu).
 
 Narzędzia pomocnicze w `tools/` (Python) - opis w [`tools/README.md`](tools/README.md):
 pobieranie danych z Wikipedii (`fetch_wiki.py` - trofea i infoboksy, `fetch_awards.py` - podia Złotej
-Piłki i nagród FIFA, `fetch_photos.py` - zdjęcia), nanoszenie zmian (`merge_detail.py` - trofea/lata
-z **walidacją spójności** z punktacją, `merge_caps.py` - występy/gole reprezentacji, `merge_active.py` -
-status aktywności, `add_players.py` - nowi piłkarze). Wagi punktacji skrypty czytają wprost
-ze `scoring.js` (`scoring_weights.py`), więc nie da się ich rozjechać z jedynym źródłem prawdy.
+Piłki i nagród FIFA, `fetch_photos.py` - zdjęcia, `fetch_sources.py` - linki do artykułów), nanoszenie
+zmian (`merge_detail.py` - trofea/lata z **walidacją spójności** z punktacją, `merge_caps.py` -
+występy/gole reprezentacji, `merge_active.py` - status aktywności, `add_players.py` - nowi piłkarze,
+`build_league_split.py` - rozbicie krajowych trofeów per liga, `make_thumbs.py` - miniaturki).
+Wagi punktacji skrypty czytają wprost ze `scoring.js` (`scoring_weights.py`), więc nie da się ich
+rozjechać z jedynym źródłem prawdy.
 
-Publikacja: push do `main` -> GitHub Actions publikuje na GitHub Pages pod subdomeną
-(bez sekretów, autoryzacja tokenem OIDC). Folder `docs/` to lokalny katalog roboczy (poza repo).
+Testy (`npm test`, bez żadnych zależności): `test/scoring.test.js` sprawdza punktację i realne dane
+(m.in. czy każde krajowe trofeum ma rozbicie per liga), `test/tools.test.py` - walidacje narzędzi
+i integralność `players.json`, `tools/check_parity.py` - czy silnik JS i Python liczą tak samo.
+
+Publikacja: push do `main` -> GitHub Actions **najpierw uruchamia testy, a dopiero po ich przejściu**
+publikuje na GitHub Pages pod subdomeną (bez sekretów, autoryzacja tokenem OIDC). Pull requesty
+sprawdzane są tym samym zestawem testów. Folder `docs/` to lokalny katalog roboczy (poza repo).

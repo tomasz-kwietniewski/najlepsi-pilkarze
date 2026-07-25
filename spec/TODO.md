@@ -84,6 +84,35 @@
       4. miejsce = USA), Cafu Copa 1995 (nie w kadrze), Verón Copa 2004 (poza kadrą w erze Bielsy).
       LEKCJA: przesłanka o "Copa 1995 Argentyna 4. miejsce" była moim błędem - subagent go wychwycił.
 
+## Audyt projektu i utwardzenie (25.07.2026) - WDROŻONE
+Pełny przegląd kodu, danych, narzędzi i dokumentacji. Raport ze wszystkimi znaleziskami:
+`docs/audyt-2026-07-24.md` (folder lokalny, poza repo).
+- [x] **Bramka CI**: `deploy-pages.yml` odpala testy przed publikacją i na każdym PR (`package.json`
+      -> `npm test` = testy JS + testy narzędzi + parity). Wcześniej push na main publikował bez
+      żadnego sprawdzenia, a wszystkie bramki jakości były tylko lokalne.
+- [x] **Koniec kopii wag**: `metodologia.html` ładuje `scoring.js` i renderuje tabelę wag z `LEAGUE_MULT`
+      (miała własną, ręcznie przepisaną tablicę). `fetch_awards.py` i `integrate_batch.py` biorą wagi
+      z `scoring_weights` - kopia w `integrate_batch.py` była JUŻ rozjechana (euro 9 vs 10, copa 4,5 vs 5)
+      i cicho zaniżała ranking wypisywany po wpięciu batcha.
+- [x] **Guardy mnożnika ligi**: gracz z krajowymi trofeami bez `byLeague` dostawał pełne 5 pkt bez
+      mnożnika i nikt by tego nie zauważył. Teraz: ostrzeżenie w `scorePlayer`, test smoke na realnych
+      danych blokuje taki stan, a `scoring_weights.load_league_mult` rzuca błąd zamiast cicho zwracać `{}`.
+- [x] **Testy narzędzi** (`test/tools.test.py`, 37 asercji): walidacje `merge_detail` dla 4 rodzin
+      kategorii (w tym pułapka "ł" w NFKD), mapowanie klub->liga, parser wag, integralność `players.json`.
+- [x] **Zdjęcia i cache**: miniaturki WebP 208 px (`tools/make_thumbs.py`) - awatary 13 MB -> ~1 MB,
+      oryginał tylko w lightboksie; `players.json` z ręczną wersją `DATA_V` zamiast `Date.now()`
+      (dotąd 272 KB pobierane od nowa przy KAŻDYM wejściu).
+- [x] **Źródła dla kohorty legacy**: `tools/fetch_sources.py` uzupełnił `source` u 25 graczy (m.in.
+      Maldini na 3. miejscu nie miał linku). Dry-run wyłapał 3 błędy - wyszukiwarka Wikipedii podsuwa
+      KREWNYCH (Paolo Maldini -> syn Daniel, Zidane -> syn Luca), stąd wymóg pełnej nazwy w tytule.
+      Teraz 150/150 ma źródło, wszystkie unikalne.
+- [x] **Dostępność i UX**: sortowanie i rozwijanie wierszy z klawiatury (`aria-sort`, `aria-expanded`),
+      lightbox jako dialog z powrotem fokusu, folding diakrytyków w szukajce ("modric" znajduje Modricia),
+      favicon i meta OG, stan widoku w URL (`?pos=&sort=&dir=&q=`) z obsługą Wstecz/Dalej.
+- [x] Usunięte martwe UI (sekcja WIP, znacznik weryfikacji, `sizedPhoto`), `tmp/` w `.gitignore`,
+      e-mail usunięty z User-Agent starych skryptów, procedura aktualizacji przepisana na aktualne
+      narzędzia (`add_players` zamiast `integrate_batch`, `build_league_split`, `make_thumbs`).
+
 ## Opcjonalne / na przyszłość
 - [ ] Dokładniejsza weryfikacja występów/goli co do meczu (kosmetyka, ~1 pkt różnicy).
 - [ ] Jeśli user zechce jeszcze szerzej: kolejni kandydaci ~90-100 pkt (Ederson, Stanković, Čech,
