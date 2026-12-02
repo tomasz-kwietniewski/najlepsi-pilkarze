@@ -34,7 +34,7 @@ const c = S.scorePlayer({
     wc: { win: 1 },          // 12
     euro: { semi: 1 },       // 5
     league: 5,               // 25
-    ucl: { win: 2, final: 1 }, // 14+5 = 19
+    ucl: { win: 2, final: 1 }, // 16+5 = 21
     ballon: { first: 1, third: 2 }, // 5 + 2 = 7
     intercontinental: 3      // 6
   }
@@ -103,5 +103,7 @@ check("smoke: sumy byLeague == counts", badSums.length === 0
   || !console.error("  " + badSums.join("; ")));
 check("smoke: pozycja kazdego gracza znana (GK/DEF/MID/FWD)",
   players.every(p => ["GK", "DEF", "MID", "FWD"].indexOf(p.position) >= 0));
+check("etykiety CATEGORIES z polskimi znakami",
+  S.CATEGORIES.every(c => !/\b(Swiata|Mistrzow|Zlota|Pilka|Pilkarz|MS)\b/.test(c.label)));
 
 console.log("\nPRZESZLO: " + pass + " asercji");

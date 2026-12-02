@@ -4,7 +4,10 @@ Uruchamiać z katalogu głównego repo: `python tools/<skrypt>.py [arg]`.
 Proces, w którym się ich używa, opisuje [`spec/PROCEDURA-AKTUALIZACJI.md`](../spec/PROCEDURA-AKTUALIZACJI.md);
 reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUDYTU.md).
 
-## Punktacja
+## Punktacja i wspólne helpery
+
+- **common.py** - wspólne ścieżki (`ROOT`, `PLAYERS_PATH`), `norm()` / `slug()` z prawidłową obsługą
+  `ł -> l`, bezpieczny odczyt i atomowy zapis JSON (`tempfile` + `os.replace`).
 
 - **scoring_weights.py** - czyta wagi WPROST z `public/scoring.js` i udostępnia je Pythonowi
   (`WEIGHTS`, `LEAGUE_MULT`, `cat_points`, `score_player`). **Nie kopiuj wag do skryptów** - wcześniejsze
@@ -13,13 +16,13 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
 
 - **check_parity.py** - bramka zgodności: liczy punkty wszystkich graczy silnikiem JS (node)
   i Pythonem (`scoring_weights`) i porównuje. Odpalana w CI przed każdym deployem.
-  Testy samych narzędzi: `python test/tools.test.py` (walidacje `merge_detail`, mapowanie
-  klub->liga, parser wag, integralność `players.json`) - też w CI.
+  Testy samych narzędzi: `python test/tools.test.py` (dwukierunkowe walidacje `merge_detail`,
+  mapowanie klub->liga, parser wag, integralność `players.json`, format JPEG, spójność HTML) - też w CI.
 
 - **build_league_split.py** - generuje pole `byLeague` (rozbicie 4 krajowych kategorii per liga)
-  z pola `detail`; waliduje, że sumy zgadzają się z `counts`. **Uruchamiaj po każdej zmianie
-  krajowych trofeów** - gracz z `counts.league` bez `byLeague` byłby liczony bez mnożnika ligi
-  (scorePlayer głośno ostrzega, a test smoke to blokuje).
+  z pola `detail`; waliduje, że sumy zgadzają się z `counts`. `merge_detail.py` i `add_players.py`
+  wywołują `compute_by_league()` automatycznie; ten skrypt przydaje się do masowego przeliczenia
+  (`--dry-run` do kontroli bez zapisu).
 
 ## Pobieranie danych z Wikipedii
 
@@ -40,39 +43,31 @@ reguły merytoryczne (co się liczy, a co nie) - [`REGULY_AUDYTU.md`](REGULY_AUD
   Nazwy spolszczone (Szewczenko, Nedvěd) mają jawny alias w `ALIAS`.
 
 - **fetch_photos.py [`--size N`] [`--force`]** - dociąga brakujące zdjęcia do `public/img/<slug>.jpg`
-  z API Wikipedii. Zdjęcia hostujemy lokalnie - hotlink do Wikimedia nie działa (rate limit + HTTP 400).
-  **Po pobraniu odpal `make_thumbs.py`.**
+  z API Wikipedii (konwertuje PNG/WebP z Wikimedii do prawdziwego RGB JPEG; zapisuje `players.json`
+  tylko gdy faktycznie pobrano pliki). **Po pobraniu odpal `make_thumbs.py`.**
 
 - **make_thumbs.py [`--force`]** - generuje miniaturki awatarów (`public/img/thumb/<slug>.webp`, 208 px).
-  Strona używa miniaturek w tabeli/podium, oryginału tylko w lightboksie (13 MB -> ~1 MB transferu).
-
-- **download_photos.py** / **download_photos_retry.py** - starsze warianty pobierania zdjęć
-  z URL-a zapisanego w polu `photo` (używane przy pierwszym self-hoście).
+  Strona używa miniaturek w tabeli/podium, oryginału tylko w lightboksie (11 MB -> ~1 MB transferu).
 
 ## Nanoszenie zmian na players.json
 
 - **merge_detail.py `players.json <detail.json>` [`--dry-run`]** - dopisuje `detail` (trofea i lata),
   a w wariancie audytu `{"Nazwa":{"counts":{...},"detail":{...}}}` nadpisuje też `counts`,
-  raportując różnice i wpływ na punkty. **WALIDUJE**: liczba lat/wpisów w `detail` musi równać się
-  `counts`, inaczej odrzuca zapis. Uwaga: **podmienia całe** `detail` gracza - buduj wpis na bazie
+  raportując różnice i wpływ na punkty. **WALIDUJE dwukierunkowo** wszystkie 14 kategorii (`detail` <-> `counts`)
+  i od razu przelicza `byLeague`. Uwaga: **podmienia całe** `detail` gracza - buduj wpis na bazie
   obecnych danych, nie od zera.
 
 - **merge_caps.py `players.json <caps.json>` [`--dry-run`] [`--bump`]** - ustawia `natApp`/`natGoals`.
   Przyjmuje wprost `infobox.json` z `fetch_wiki.py`. `--bump` dolicza przyrost kadry także do
   `appearances`/`goals` (doroczna aktualizacja po turnieju; zakłada zamknięty sezon klubowy).
-  Waliduje `natApp<=appearances` i odrzuca podejrzany spadek liczby występów.
+  Waliduje `natApp<=appearances`, odrzuca spadek występów i działa wg reguły „wszystko albo nic".
 
 - **merge_active.py `players.json <active.json>` [`--dry-run`]** - ustawia `active:true` dla wciąż
   grających (emeryci nie mają tego pola). Kryterium - patrz krok 6 procedury.
 
 - **add_players.py `players.json <nowi.json>` [`--dry-run`] [`--min-points N`]** - dodaje NOWYCH graczy
-  w pełnym schemacie (`detail`, `natApp`, `natGoals`, `active`), waliduje `detail` tak samo jak
-  `merge_detail.py` i odsiewa kandydatów poniżej progu punktowego.
-
-- **integrate_batch.py `<plik.json>`** - starszy wariant wpinania batcha (bez `detail`/`natApp`);
-  zostaje dla zgodności, do nowych graczy używaj `add_players.py`.
-
-- **legacy_to_counts.py** - JEDNORAZOWO użyty przy migracji z modelu punktowego na `counts`.
+  w pełnym schemacie (`detail`, `byLeague`, `natApp`, `natGoals`, `active`), waliduje `detail` <-> `counts`
+  dwukierunkowo i wylicza `byLeague` przed oceną progu `--min-points` (mnożnik ligi działa od razu).
 
 Uwaga: schemat punktacji (wagi) jest w `public/scoring.js` - to jedyne źródło prawdy.
 Tabelę wag na `metodologia.html` i skrypty Pythona zasilają się z niego same

@@ -50,20 +50,20 @@
 
   // Kolejnosc i etykiety kategorii w rozbiciu (poza wystepami i golami).
   var CATEGORIES = [
-    { key: "wc",              label: "Mistrzostwa Swiata" },
+    { key: "wc",              label: "Mistrzostwa Świata" },
     { key: "euro",            label: "Mistrzostwa Europy" },
     { key: "copa",            label: "Copa America" },
     { key: "league",          label: "Mistrzostwo kraju" },
     { key: "natCup",          label: "Puchar kraju" },
     { key: "leagueCup",       label: "Puchar ligi" },
     { key: "natSupercup",     label: "Superpuchar kraju" },
-    { key: "ucl",             label: "Liga Mistrzow" },
+    { key: "ucl",             label: "Liga Mistrzów" },
     { key: "uefa",            label: "Puchar UEFA / ZP" },
     { key: "conference",      label: "Liga Konferencji" },
     { key: "euroSupercup",    label: "Superpuchar Europy" },
-    { key: "intercontinental",label: "Puchar Interkontynentalny / Klubowe MS" },
-    { key: "ballon",          label: "Zlota Pilka" },
-    { key: "fifa",            label: "Pilkarz Roku FIFA / The Best" }
+    { key: "intercontinental",label: "Puchar Interkontynentalny / Klubowe MŚ" },
+    { key: "ballon",          label: "Złota Piłka" },
+    { key: "fifa",            label: "Piłkarz Roku FIFA / The Best" }
   ];
 
   // Zwraca liczbe punktow dla jednej kategorii na podstawie LICZB (style "counts").

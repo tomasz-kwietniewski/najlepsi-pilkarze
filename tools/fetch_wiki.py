@@ -4,34 +4,27 @@ fetch_wiki.py - pobiera z angielskiej Wikipedii dane potrzebne do dorocznej aktu
   * sekcje "Honours" (trofea) -> <out>/honours/<slug>.txt
   * dane z infoboksu: wystepy/gole w reprezentacji (caps), kluby i lata -> <out>/infobox.json
 
-Uzycie (z katalogu glownego repo):
+Uzycie (z dowolnego katalogu):
   python tools/fetch_wiki.py --out tmp/wiki --active
   python tools/fetch_wiki.py --out tmp/wiki --names "Pedri|Nico Williams"
   python tools/fetch_wiki.py --out tmp/wiki --titles "Pedri|Nico_Williams"   (gracze spoza players.json)
 
-  --active  bierze graczy z players.json majacych active:true
-  --names   bierze wskazanych graczy z players.json (tytul Wiki z pola source)
-  --titles  bierze tytuly artykulow Wikipedii wprost (kandydaci jeszcze nieobecni w rankingu)
-
 Wikipedia rate-limituje szybkie zapytania (HTTP 429) - skrypt robi przerwy i retry.
 """
+import argparse
 import json
 import os
 import re
 import sys
 import time
-import unicodedata
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import PLAYERS_PATH, UA, load_json, save_json, slug  # noqa: E402
+
 API = "https://en.wikipedia.org/w/api.php"
-UA = "najlepsi-pilkarze/1.0 (hobbystyczny ranking; https://najlepsipilkarze.tomaszkwietniewski.pl)"
 PAUSE = 2.0  # sekundy miedzy zapytaniami
-
-
-def slug(name):
-    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 
 def api_wikitext(title):
@@ -46,7 +39,7 @@ def api_wikitext(title):
             if "error" in data:
                 raise RuntimeError(data["error"].get("info", "blad API"))
             return data["parse"]["wikitext"]["*"]
-        except Exception as e:
+        except Exception:
             if attempt == 5:
                 raise
             time.sleep(4 * (attempt + 1))  # retry m.in. na HTTP 429
@@ -126,25 +119,23 @@ def infobox(wikitext):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    argv = sys.argv[1:]
-
-    def opt(flag, default=None):
-        return argv[argv.index(flag) + 1] if flag in argv else default
-
-    out_dir = opt("--out", "tmp/wiki")
-    players_path = opt("--players", "public/data/players.json")
+    ap = argparse.ArgumentParser(description="Pobiera sekcje Honours i infobox z en.wikipedia.")
+    ap.add_argument("--out", default="tmp/wiki", help="Katalog wyjsciowy")
+    ap.add_argument("--players", default=PLAYERS_PATH, help="Sciezka do players.json")
+    ap.add_argument("--active", action="store_true", help="Tylko gracze z active:true")
+    ap.add_argument("--names", default=None, help="Lista nazw rozdzielona '|'")
+    ap.add_argument("--titles", default=None, help="Tytuly artykulow Wikipedii rozdzielone '|'")
+    args = ap.parse_args()
 
     targets = []  # (nazwa wyswietlana, tytul Wiki)
-    if "--titles" in argv:
-        for t in opt("--titles").split("|"):
+    if args.titles:
+        for t in args.titles.split("|"):
             targets.append((t.replace("_", " "), t))
     else:
-        data = json.load(open(players_path, encoding="utf-8"))
-        want = None
-        if "--names" in argv:
-            want = {n.strip().casefold() for n in opt("--names").split("|")}
+        data = load_json(args.players)
+        want = {n.strip().casefold() for n in args.names.split("|")} if args.names else None
         for p in data["players"]:
-            if "--active" in argv and not p.get("active"):
+            if args.active and not p.get("active"):
                 continue
             if want is not None and p["name"].casefold() not in want:
                 continue
@@ -154,22 +145,21 @@ def main():
         print("Brak graczy do pobrania (podaj --active, --names albo --titles).")
         sys.exit(1)
 
-    os.makedirs(os.path.join(out_dir, "honours"), exist_ok=True)
+    os.makedirs(os.path.join(args.out, "honours"), exist_ok=True)
     box = {}
     for i, (name, title) in enumerate(targets, 1):
         print("[%d/%d] %s (%s)" % (i, len(targets), name, title), flush=True)
         wt = api_wikitext(title)
         h = honours_section(wt)
-        with open(os.path.join(out_dir, "honours", slug(name) + ".txt"), "w", encoding="utf-8") as f:
+        with open(os.path.join(args.out, "honours", slug(name) + ".txt"), "w", encoding="utf-8") as f:
             f.write("# " + name + " | " + title + "\n\n" + h)
         box[name] = infobox(wt)
         box[name]["title"] = title
         box[name]["honoursChars"] = len(h)
         time.sleep(PAUSE)
 
-    with open(os.path.join(out_dir, "infobox.json"), "w", encoding="utf-8") as f:
-        json.dump(box, f, ensure_ascii=False, indent=1)
-    print("\nZapisano: %s/honours/*.txt oraz %s/infobox.json" % (out_dir, out_dir))
+    save_json(os.path.join(args.out, "infobox.json"), box, indent=1)
+    print("\nZapisano: %s/honours/*.txt oraz %s/infobox.json" % (args.out, args.out))
 
 
 if __name__ == "__main__":

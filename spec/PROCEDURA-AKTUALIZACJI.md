@@ -94,12 +94,13 @@ python tools/fetch_awards.py --apply    # nadpisuje counts.ballon/fifa + detail.
 
 ## Krok 5. Naniesienie zmian (z bramką spójności)
 
-Wszystkie zmiany `counts` idą przez `tools/merge_detail.py`, który **odrzuca zapis**, gdy liczba lat
-w `detail` nie zgadza się z `counts`:
+Wszystkie zmiany `counts` idą przez `tools/merge_detail.py`, który **odrzuca zapis**, gdy `detail`
+nie zgadza się dwukierunkowo z `counts` (i automatycznie przelicza `byLeague` dla zmienionych graczy):
 
 ```bash
 python tools/merge_detail.py public/data/players.json tmp/delta.json --dry-run   # raport + walidacja
-python tools/merge_detail.py public/data/players.json tmp/delta.json             # zapis
+python tools/merge_detail.py public/data/players.json tmp/delta.json             # zapis (+ aktualizacja byLeague)
+python tools/build_league_split.py --dry-run                                     # kontrola calosci byLeague
 ```
 
 Format `tmp/delta.json`: `{"Nazwa": {"counts": {...PEŁNE...}, "detail": {...PEŁNE...}}}`.
@@ -161,20 +162,17 @@ Ranking nie jest zamknięty. Raz w roku sprawdź, kto powinien do niego dołącz
 oraz **zdjęcie** (zdjęcia hostujemy lokalnie w `public/img/`, hotlink do Wikimedii NIE działa).
 
 ```bash
-python tools/add_players.py public/data/players.json tmp/nowi.json --dry-run  # walidacja + raport
-python tools/add_players.py public/data/players.json tmp/nowi.json            # wpięcie
-python tools/build_league_split.py                     # byLeague dla nowych (mnożnik ligi!)
+python tools/add_players.py public/data/players.json tmp/nowi.json --dry-run  # walidacja + byLeague + raport
+python tools/add_players.py public/data/players.json tmp/nowi.json            # wpięcie (z byLeague)
 python tools/fetch_sources.py                          # brakujące linki do Wikipedii (dry-run)
 python tools/fetch_sources.py --apply                  # ...po przejrzeniu propozycji
-python tools/fetch_photos.py                           # zdjęcia dla brakujących
+python tools/fetch_photos.py                           # zdjęcia dla brakujących (RGB JPEG)
 python tools/make_thumbs.py                            # miniaturki awatarów
 ```
 
-Bez `build_league_split.py` nowy gracz z krajowymi trofeami byłby liczony **bez mnożnika ligi**
-(pełne 5 pkt za każde mistrzostwo) - test smoke w `test/scoring.test.js` to wyłapie i zablokuje deploy.
-
-> Starszy `integrate_batch.py` zostaje tylko dla zgodności - nie waliduje `detail` i nie zna
-> `byLeague`. Do nowych graczy zawsze `add_players.py`.
+`add_players.py` wylicza `byLeague` od razu przed oceną progu `--min-points`, dzięki czemu mnożnik
+siły ligi działa już na etapie selekcji kandydatów. W razie ręcznej edycji `players.json` zawsze
+można przeliczyć całość przez `python tools/build_league_split.py`.
 
 ---
 
@@ -219,7 +217,7 @@ Na koniec zaktualizuj `README.md` (liczba graczy, czołówka, data aktualizacji)
 5. `tools/check_parity.py` porównuje punktację JS vs Python dla wszystkich graczy.
 6. **CI**: workflow `deploy-pages.yml` odpala bramki 3-5 przed KAŻDYM deployem (i na każdym PR);
    czerwony test = brak publikacji.
-6. Wagi są **wyłącznie** w `public/scoring.js`; skrypty Pythona czytają je przez
+7. Wagi są **wyłącznie** w `public/scoring.js`; skrypty Pythona czytają je przez
    `tools/scoring_weights.py`, strona metodologii przez `<script src="scoring.js">`.
    Nie kopiuj wag do skryptów - w 2026 r. taka kopia rozjechała się
    z oryginałem (ME 9 vs 10, Copa 4,5 vs 5) i cicho zaniżała raporty.

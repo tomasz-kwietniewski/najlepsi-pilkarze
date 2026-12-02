@@ -3,36 +3,35 @@
 fetch_awards.py - pobiera z angielskiej Wikipedii PODIA (1./2./3. miejsce) nagród indywidualnych
 i porównuje je z `counts.ballon` / `counts.fifa` w players.json.
 
-To jest doroczny krok procedury: nowa Złota Piłka (przyznawana zwykle w październiku) i nowa
-nagroda The Best (styczeń/luty) -> nowe punkty dla graczy w rankingu ORAZ lista nazwisk
-spoza rankingu, które warto rozważyć.
-
 Źródła:
   * "Ballon d'Or"                  - wszystkie edycje 1956-... (w tym FIFA Ballon d'Or 2010-2015)
   * "FIFA World Player of the Year"- edycje 1991-2009
   * "The Best FIFA Men's Player"   - edycje 2016-...
 Nagroda połączona 2010-2015 liczy się TYLKO jako `ballon` (nie dublujemy w `fifa`).
 
-Użycie (z katalogu głównego repo):
+Użycie (z dowolnego katalogu):
   python tools/fetch_awards.py                      # raport różnic vs players.json
   python tools/fetch_awards.py --json out.json      # dodatkowo zapis podiów do pliku
-  python tools/fetch_awards.py --from-year 2024     # tylko edycje od danego roku (szybki przegląd)
-  python tools/fetch_awards.py --apply              # nanieś podia (counts + detail) na players.json
+  python tools/fetch_awards.py --from-year 2024     # tylko edycje od danego roku (tylko podgląd!)
+  python tools/fetch_awards.py --apply              # nanieś pełne podia (counts + detail) na players.json
 
---apply nadpisuje `counts.ballon` / `counts.fifa` oraz `detail.ballon` / `detail.fifa`
-danymi z Wikipedii, więc detail z definicji zgadza się z counts (bramka merge_detail.py).
-Uwaga: --apply działa tylko na graczy JUŻ obecnych w players.json.
+UWAGA: --apply nie może być łączone z --from-year, bo --apply nadpisuje całe counts/detail
+danej nagrody (wycinek lat skasowałby historyczne podia).
 """
+import argparse
 import json
+import os
 import re
 import sys
-import unicodedata
+import time
 import urllib.parse
 import urllib.request
-import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import PLAYERS_PATH, UA, load_json, norm, save_json  # noqa: E402
+from scoring_weights import WEIGHTS  # noqa: E402
 
 API = "https://en.wikipedia.org/w/api.php"
-UA = "najlepsi-pilkarze/1.0 (hobbystyczny ranking; https://najlepsipilkarze.tomaszkwietniewski.pl)"
 
 # (kategoria, tytul artykulu, sekcja z tabela, rok_od, rok_do)
 # Sekcja jest ISTOTNA: artykul "FIFA World Player of the Year" zawiera tez tabele nagrody KOBIET.
@@ -42,11 +41,6 @@ SOURCES = [
     ("fifa", "The Best FIFA Men's Player", "Winners", 2016, None),
 ]
 PLACES = {"1st": "first", "2nd": "second", "3rd": "third"}
-
-
-def norm(s):
-    s = s.replace("ł", "l").replace("Ł", "L")
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold().strip()
 
 
 def wikitext(title):
@@ -122,19 +116,36 @@ def parse_podiums(wt, heading=None, year_from=None, year_to=None):
     return res
 
 
-def main():
+def validate_cli_args(args):
+    """Odrzuca destrukcyjna kombinacje --from-year + --apply (skasowalaby historyczne podia)."""
+    if args.apply and args.from_year is not None:
+        raise ValueError("Nie mozna laczyc --apply z --from-year (nadpisaloby to historyczne podia).")
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Pobiera podia Zlotej Pilki / FIFA z Wikipedii i porownuje z players.json.")
+    ap.add_argument("--from-year", type=int, default=None, help="Ogranicz raport do edycji od roku (nie dziala z --apply)")
+    ap.add_argument("--json", dest="json_out", default=None, help="Zapisz surowe podia do pliku JSON")
+    ap.add_argument("--players", default=PLAYERS_PATH, help="Sciezka do players.json")
+    ap.add_argument("--apply", action="store_true", help="Nanies pelne podia (counts + detail) na players.json")
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
     sys.stdout.reconfigure(encoding="utf-8")
-    argv = sys.argv[1:]
-    from_year = int(argv[argv.index("--from-year") + 1]) if "--from-year" in argv else None
-    json_out = argv[argv.index("--json") + 1] if "--json" in argv else None
-    players_path = argv[argv.index("--players") + 1] if "--players" in argv else "public/data/players.json"
+    args = parse_args(argv)
+    try:
+        validate_cli_args(args)
+    except ValueError as e:
+        print("BLAD:", e, file=sys.stderr)
+        sys.exit(1)
 
     tally = {}   # tytul_artykulu -> {"label":..., "ballon": {...}, "fifa": {...}, "lata": [...]}
     for key, title, heading, yf, yt in SOURCES:
         print("Pobieram:", title, flush=True)
         rows = parse_podiums(wikitext(title), heading, yf, yt)
         for year, place, target, label in rows:
-            if from_year and year < from_year:
+            if args.from_year and year < args.from_year:
                 continue
             t = tally.setdefault(target, {"label": label,
                                           "ballon": {"first": 0, "second": 0, "third": 0},
@@ -144,13 +155,12 @@ def main():
         print("  wpisow podium:", len(rows))
         time.sleep(1.5)
 
-    if json_out:
-        json.dump(tally, open(json_out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        print("Zapisano podia:", json_out)
+    if args.json_out:
+        save_json(args.json_out, tally, indent=1)
+        print("Zapisano podia:", args.json_out)
 
-    data = json.load(open(players_path, encoding="utf-8"))
+    data = load_json(args.players)
     # Tozsamosc gracza = TYTUL artykulu na Wikipedii (pole `source`), z fallbackiem na nazwe.
-    # Aliasy dla graczy, ktorzy maja w rankingu spolszczona nazwe albo puste `source`.
     ALIAS = {
         "ronaldo (brazilian footballer)": "Ronaldo (R9)",
         "andriy shevchenko": "Andrij Szewczenko",
@@ -170,19 +180,17 @@ def main():
 
     print("\n=== ROZBIEZNOSCI vs players.json (gracze W rankingu) ===")
     diffs, delta_total = 0, 0.0
-    # wagi podium ze scoring.js (przez scoring_weights) - nie kopiuj ich tutaj
-    from scoring_weights import WEIGHTS
-    W = WEIGHTS["ballon"]  # ballon i fifa maja te same wagi 1./2./3.
     for target, t in sorted(tally.items()):
         p = by.get(norm(target))
         if not p:
             continue
         for cat in ("ballon", "fifa"):
+            w_cat = WEIGHTS[cat]
             cur = (p.get("counts") or {}).get(cat) or {}
             want = t[cat]
             if any((cur.get(k, 0) or 0) != want[k] for k in want):
                 diffs += 1
-                dp = sum((want[k] - (cur.get(k, 0) or 0)) * W[k] for k in W)
+                dp = sum((want[k] - (cur.get(k, 0) or 0)) * w_cat[k] for k in w_cat)
                 delta_total += dp
                 print("  %-24s %-7s obecnie %s -> Wikipedia %s  (%+g pkt)  [%s]" % (
                     p["name"], cat,
@@ -193,7 +201,7 @@ def main():
     else:
         print("  RAZEM: %d rozbieznosci, wplyw %+g pkt" % (diffs, delta_total))
 
-    if "--apply" in argv and diffs:
+    if args.apply and diffs:
         LABEL = {"first": "1.", "second": "2.", "third": "3."}
         ORDER = {"first": 0, "second": 1, "third": 2}
         applied = []
@@ -221,16 +229,16 @@ def main():
                 changed = True
             if changed:
                 applied.append(p["name"])
-        json.dump(data, open(players_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        save_json(args.players, data, indent=1)
         print("\nZAPISANO %s - zaktualizowano podia u %d graczy: %s"
-              % (players_path, len(applied), ", ".join(sorted(applied))))
+              % (args.players, len(applied), ", ".join(sorted(applied))))
 
     print("\n=== PODIA GRACZY SPOZA RANKINGU (kandydaci do rozwazenia) ===")
     outside = []
     for target, t in tally.items():
         if norm(target) in by:
             continue
-        pts = sum(t[c][k] * W[k] for c in ("ballon", "fifa") for k in W)
+        pts = sum(t[c][k] * WEIGHTS[c][k] for c in ("ballon", "fifa") for k in WEIGHTS[c])
         outside.append((pts, t["label"], t["lata"]))
     for pts, name, lata in sorted(outside, reverse=True)[:25]:
         print("  %5.0f pkt z nagrod  %-26s %s" % (pts, name, ", ".join(lata)))

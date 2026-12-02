@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://najlepsipilkarze.tomaszkwietniewski.pl/sitemap.xml

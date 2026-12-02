@@ -113,6 +113,27 @@ Pełny przegląd kodu, danych, narzędzi i dokumentacji. Raport ze wszystkimi zn
       e-mail usunięty z User-Agent starych skryptów, procedura aktualizacji przepisana na aktualne
       narzędzia (`add_players` zamiast `integrate_batch`, `build_league_split`, `make_thumbs`).
 
+## Audyt i usprawnienia T3 Code / Gemini (02.12.2026) - WDROŻONE
+- [x] **Pipeline narzędzi (`tools/`)**: wspólny moduł `tools/common.py` (ścieżki, `norm`/`slug` z `ł->l`,
+      atomowy zapis JSON), `argparse` w skryptach, twarda blokada `--from-year` + `--apply` w `fetch_awards.py`,
+      reguła „wszystko albo nic" w `merge_caps.py`, dwukierunkowa walidacja `detail <-> counts` w `merge_detail.py`
+      i `add_players.py` z automatycznym przeliczaniem `byLeague` (także przed progiem `--min-points`),
+      granice słów w regexach `build_league_split.py`, konwersja do prawdziwego RGB JPEG w `fetch_photos.py`,
+      usunięcie 4 archiwalnych skryptów legacy.
+- [x] **Dane i obrazy**: przekonwertowane 2 pliki PNG-jako-JPG (`andrij-szewczenko.jpg`, `lamine-yamal.jpg`
+      z ~270 KB do ~35 KB), usunięte robocze/nieaktualne pola `notes` z publicznego `players.json`,
+      ujednolicone nazwy klubów w `detail` (52 wpisy: `Paris Saint-Germain`, `PSV Eindhoven`, `AS Roma`,
+      `AS Monaco`, `Sporting CP`, `Real Zaragoza`), ujednolicona reguła Calciopoli 2006 w `metodologia.html`.
+- [x] **Frontend, a11y i SEO**: poprawione polskie znaki w etykietach `CATEGORIES` (`scoring.js`),
+      naprawione sortowanie kolumny `#` i domyślne kierunki w URL (`?sort=name`), `localeCompare(..., "pl")`,
+      czysty escape `\u0300-\u036f` w `fold()`, lazy-rendering detali wiersza + jednorazowy render podium/meta,
+      `<main>`, spójne nagłówki, dostępny z klawiatury lightbox z przyciskiem `×` i focus trapem,
+      klikalna/dotykowa macierz mistrzów w `metodologia.html`, wspólny `public/common.css`,
+      `public/og-image.png`, `robots.txt`, `sitemap.xml`, usunięty martwy CSS/JS.
+- [x] **Testy i higiena repo**: rozszerzone `test/scoring.test.js` (25 asercji) i `test/tools.test.py` (55 asercji,
+      m.in. pełna walidacja `detail <-> counts` na 150 graczach, weryfikacja magic bytes JPEG, zgodność `?v=`
+      w HTML, matematyka ENC w `metodologia.html`), posprzątane stare worktree i zmergowane gałęzie `claude/*`.
+
 ## Opcjonalne / na przyszłość
 - [ ] Dokładniejsza weryfikacja występów/goli co do meczu (kosmetyka, ~1 pkt różnicy).
 - [ ] Jeśli user zechce jeszcze szerzej: kolejni kandydaci ~90-100 pkt (Ederson, Stanković, Čech,

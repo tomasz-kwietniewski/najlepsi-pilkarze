@@ -16,11 +16,9 @@ import subprocess
 import sys
 
 sys.stdout.reconfigure(encoding="utf-8")
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-from scoring_weights import score_player, WEIGHTS, LEAGUE_MULT, TROPHY_KEYS  # noqa: E402
-
-PLAYERS = os.path.join(ROOT, "public", "data", "players.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import PLAYERS_PATH, ROOT, load_players  # noqa: E402
+from scoring_weights import LEAGUE_MULT, TROPHY_KEYS, WEIGHTS, score_player  # noqa: E402
 
 NODE_SNIPPET = (
     'const S = require(process.argv[1]);'
@@ -32,19 +30,17 @@ NODE_SNIPPET = (
 
 
 def main():
-    # sanity: parser faktycznie wyciagnal wagi (raise w scoring_weights juz to gwarantuje,
-    # ale sprawdzamy tez sensownosc wartosci)
     assert WEIGHTS["league"] > 0 and len(LEAGUE_MULT) >= 5 and len(TROPHY_KEYS) >= 10
 
     js = subprocess.run(
-        ["node", "-e", NODE_SNIPPET, os.path.join(ROOT, "public", "scoring.js"), PLAYERS],
+        ["node", "-e", NODE_SNIPPET, os.path.join(ROOT, "public", "scoring.js"), PLAYERS_PATH],
         capture_output=True, text=True, encoding="utf-8")
     if js.returncode != 0:
         print("Blad node:", js.stderr)
         sys.exit(1)
     js_totals = json.loads(js.stdout)
 
-    data = json.load(open(PLAYERS, encoding="utf-8"))
+    data = load_players()
     bad = []
     for p in data["players"]:
         py = score_player(p)

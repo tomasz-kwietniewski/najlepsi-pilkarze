@@ -7,48 +7,25 @@
 <meta name="description" content="Ranking najlepszych piłkarzy wszech czasów: autorski system punktowy - trofea klubowe i reprezentacyjne, występy oraz gole ważone pozycją na boisku.">
 <link rel="canonical" href="https://najlepsipilkarze.tomaszkwietniewski.pl/">
 <meta property="og:title" content="Najlepsi piłkarze - ranking wszech czasów">
-<meta property="og:description" content="Autorski system punktowy: trofea, występy i gole ważone pozycją. 150 sklasyfikowanych piłkarzy.">
+<meta property="og:description" content="Autorski system punktowy: trofea klubowe i reprezentacyjne, występy oraz gole ważone pozycją na boisku.">
 <meta property="og:url" content="https://najlepsipilkarze.tomaszkwietniewski.pl/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://najlepsipilkarze.tomaszkwietniewski.pl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Najlepsi piłkarze - ranking wszech czasów">
+<meta name="twitter:description" content="Autorski system punktowy: trofea klubowe i reprezentacyjne, występy oraz gole ważone pozycją na boisku.">
+<meta name="twitter:image" content="https://najlepsipilkarze.tomaszkwietniewski.pl/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%BD%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="common.css?v=2026-12-02">
 <style>
-  :root {
-    --bg: #0e1116;
-    --bg2: #151a22;
-    --card: #1b212b;
-    --line: #2a323f;
-    --txt: #e8edf4;
-    --muted: #8b97a8;
-    --accent: #35c46b;      /* murawa */
-    --accent2: #f0b429;     /* zloto */
-    --gold: #f7c948;
-    --silver: #c7ced8;
-    --bronze: #d9843b;
-    --def: #4aa3df; --mid: #35c46b; --fwd: #e5534b; --gk: #b98bd6;
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: radial-gradient(1200px 600px at 50% -200px, #1a2230 0%, var(--bg) 60%);
-    color: var(--txt);
-    font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
   .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 18px 80px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
-  header.top { text-align: center; padding: 20px 0 8px; }
-  header.top .kicker { color: var(--accent); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-size: 12px; }
   header.top h1 { font-size: clamp(30px, 6vw, 52px); margin: 6px 0 4px; letter-spacing: -.02em; }
-  header.top p.lead { color: var(--muted); max-width: 620px; margin: 8px auto 0; }
+  header.top p.lead { max-width: 620px; }
   header.top .meta { color: var(--muted); font-size: 13px; margin-top: 10px; }
-  header.top a { color: var(--accent); text-decoration: none; }
-  header.top a:hover { text-decoration: underline; }
-
-  .topnav { display: flex; gap: 6px; justify-content: center; margin: 8px 0 0; }
-  .topnav a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 14px;
-    padding: 8px 16px; border-radius: 9px; border: 1px solid transparent; }
-  .topnav a:hover { color: var(--txt); background: var(--bg2); text-decoration: none; }
-  .topnav a.active { color: #0c1017; background: var(--accent); }
 
   a.methodlink { display: block; margin-top: 34px; background: var(--card); border: 1px solid var(--line);
     border-radius: 14px; padding: 18px 20px; text-decoration: none; color: var(--txt); transition: border-color .12s; }
@@ -84,6 +61,7 @@
   table { width: 100%; border-collapse: collapse; min-width: 560px; }
   thead th { text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding: 13px 14px; border-bottom: 1px solid var(--line); cursor: pointer; white-space: nowrap; user-select: none; transition: color .12s; }
   thead th:hover { color: var(--txt); }
+  thead th:focus-visible, tbody tr.row:focus-visible { outline-offset: -2px; }
   thead th.num { text-align: right; }
   thead th.sorted { color: var(--accent); }
   thead th .arr { font-size: 9px; margin-left: 3px; opacity: .35; }
@@ -109,7 +87,7 @@
   /* Breakdown */
   tr.detail td { padding: 0; background: #10151d; }
   .bd { padding: 6px 16px 18px; }
-  .bd h4 { margin: 12px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .bd h3 { margin: 12px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .bd-head { display: flex; align-items: center; gap: 16px; margin: 12px 0 4px; }
   .avatar { object-fit: cover; object-position: top center; background: var(--bg2); border: 1px solid var(--line); flex: none; }
   img.avatar { cursor: zoom-in; }
@@ -128,8 +106,15 @@
   /* lightbox */
   #lb { position: fixed; inset: 0; background: rgba(6,9,13,.9); display: none; place-items: center; z-index: 50; cursor: zoom-out; }
   #lb.open { display: grid; }
-  #lb img { max-width: 90vw; max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 60px -10px rgba(0,0,0,.7); }
-  #lb .cap { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: var(--txt); font-weight: 700; font-size: 18px; text-shadow: 0 2px 8px #000; }
+  #lb img { max-width: 90vw; max-height: 82vh; border-radius: 14px; box-shadow: 0 20px 60px -10px rgba(0,0,0,.7); cursor: default; }
+  #lb .cap { position: absolute; bottom: 24px; left: 0; right: 0; text-align: center; color: var(--txt); font-weight: 700; font-size: 18px; text-shadow: 0 2px 8px #000; pointer-events: none; }
+  #lb .lb-close {
+    position: absolute; top: 18px; right: 20px; width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line); background: var(--card); color: var(--txt);
+    font-size: 24px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+  }
+  #lb .lb-close:hover { border-color: var(--accent); color: var(--accent); }
+
   .bd .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 18px; }
   .bd .li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed #222a35; font-size: 14px; }
   .bd .li .v { font-variant-numeric: tabular-nums; font-weight: 700; }
@@ -146,24 +131,12 @@
   .bd .split .seg.nat .dot { background: var(--accent2); }
   .bd .split .seg.nat b { color: var(--accent2); }
 
-  details.method { margin-top: 34px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  details.method > summary { cursor: pointer; padding: 16px 18px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  details.method > summary::-webkit-details-marker { display: none; }
-  details.method > summary::after { content: "▶"; color: var(--accent); font-size: 12px; transition: transform .15s; }
-  details.method[open] > summary::after { transform: rotate(90deg); }
-  .method .body { padding: 4px 20px 22px; color: #cdd6e2; font-size: 14.5px; line-height: 1.65; }
-  .method .body h4 { color: var(--txt); margin: 18px 0 6px; font-size: 14px; }
-  .method .body ul { margin: 6px 0; padding-left: 20px; }
-  .method .body li { margin: 3px 0; }
-  .method .body b { color: var(--accent2); }
   .bd .src { margin-top: 12px; font-size: 13px; }
   .bd .src a { color: var(--accent); }
   .bd .detbox { margin: 2px 0 4px; }
   .bd .detline { font-size: 13.5px; line-height: 1.55; padding: 4px 0; border-bottom: 1px dashed #222a35; color: #cdd6e2; }
   .bd .detline b { color: var(--txt); font-weight: 650; }
 
-  footer { color: var(--muted); font-size: 13px; text-align: center; margin-top: 40px; line-height: 1.7; }
-  footer a { color: var(--accent); text-decoration: none; }
   .loading { text-align: center; color: var(--muted); padding: 40px; }
 
   /* skrot pozycji (POM/OBR...) i naglowkow pokazywany tylko na waskich ekranach */
@@ -220,15 +193,13 @@
     .bd-head .hname { font-size: 17px; }
     .bd .grid { grid-template-columns: 1fr; gap: 2px 0; }
 
-    details.method { margin-top: 26px; }
-    .method .body { padding: 4px 16px 20px; font-size: 14px; }
     footer { font-size: 12px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topnav">
+  <nav class="topnav" aria-label="Nawigacja główna">
     <a href="index.html" class="active" aria-current="page">Ranking</a>
     <a href="metodologia.html">Metodologia i wagi</a>
   </nav>
@@ -239,41 +210,45 @@
     <p class="meta" id="meta"></p>
   </header>
 
-  <div id="podium" class="podium"></div>
+  <main>
+    <h2 class="sr-only">Podium</h2>
+    <div id="podium" class="podium"></div>
 
-  <div class="controls">
-    <input type="search" id="q" placeholder="Szukaj piłkarza..." aria-label="Szukaj piłkarza">
-    <div class="segs" id="posfilter" role="group" aria-label="Filtr pozycji">
-      <button data-pos="ALL" class="active" aria-pressed="true">Wszyscy</button>
-      <button data-pos="GK" aria-pressed="false">BR</button>
-      <button data-pos="DEF" aria-pressed="false">OBR</button>
-      <button data-pos="MID" aria-pressed="false">POM</button>
-      <button data-pos="FWD" aria-pressed="false">NAP</button>
+    <h2 class="sr-only">Pełna tabela rankingu</h2>
+    <div class="controls">
+      <input type="search" id="q" placeholder="Szukaj piłkarza..." aria-label="Szukaj piłkarza">
+      <div class="segs" id="posfilter" role="group" aria-label="Filtr pozycji">
+        <button type="button" data-pos="ALL" class="active" aria-pressed="true">Wszyscy</button>
+        <button type="button" data-pos="GK" aria-pressed="false">BR</button>
+        <button type="button" data-pos="DEF" aria-pressed="false">OBR</button>
+        <button type="button" data-pos="MID" aria-pressed="false">POM</button>
+        <button type="button" data-pos="FWD" aria-pressed="false">NAP</button>
+      </div>
     </div>
-  </div>
 
-  <div class="tablecard">
-    <div class="tscroll">
-      <table id="tbl">
-        <thead>
-          <tr>
-            <th scope="col" class="num" data-sort="rank" tabindex="0">#</th>
-            <th scope="col" data-sort="name" tabindex="0">Piłkarz</th>
-            <th scope="col" data-sort="position" tabindex="0"><span class="thfull">Pozycja</span><span class="thabbr">Poz</span></th>
-            <th scope="col" class="num hide-sm" data-sort="appearances" tabindex="0">Występy</th>
-            <th scope="col" class="num hide-sm" data-sort="goals" tabindex="0">Gole</th>
-            <th scope="col" class="num" data-sort="total" tabindex="0"><span class="thfull">Punkty</span><span class="thabbr">Pkt</span></th>
-          </tr>
-        </thead>
-        <tbody id="tbody"><tr><td colspan="6" class="loading">Wczytywanie danych...</td></tr></tbody>
-      </table>
+    <div class="tablecard">
+      <div class="tscroll">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th scope="col" class="num" data-sort="rank" tabindex="0">#</th>
+              <th scope="col" data-sort="name" tabindex="0">Piłkarz</th>
+              <th scope="col" data-sort="position" tabindex="0"><span class="thfull">Pozycja</span><span class="thabbr">Poz</span></th>
+              <th scope="col" class="num hide-sm" data-sort="appearances" tabindex="0">Występy</th>
+              <th scope="col" class="num hide-sm" data-sort="goals" tabindex="0">Gole</th>
+              <th scope="col" class="num" data-sort="total" tabindex="0"><span class="thfull">Punkty</span><span class="thabbr">Pkt</span></th>
+            </tr>
+          </thead>
+          <tbody id="tbody"><tr><td colspan="6" class="loading">Wczytywanie danych...</td></tr></tbody>
+        </table>
+      </div>
     </div>
-  </div>
 
-  <a class="methodlink" href="metodologia.html">
-    <strong>Metodologia i wagi lig →</strong>
-    <span>Jak liczymy punkty i dlaczego mistrzostwo Bundesligi jest warte mniej niż Premier League. Pełny system punktowy oraz analiza konkurencyjności lig 1990-2026.</span>
-  </a>
+    <a class="methodlink" href="metodologia.html">
+      <strong>Metodologia i wagi lig →</strong>
+      <span>Jak liczymy punkty i dlaczego mistrzostwo Bundesligi jest warte mniej niż Premier League. Pełny system punktowy oraz analiza konkurencyjności lig 1990-2026.</span>
+    </a>
+  </main>
 
   <footer>
     <p><strong>Punktacja:</strong> występy 1 pkt/35 meczów · gole: napastnik 1/17, pomocnik 1/8, obrońca 1/3 · MŚ 12/8/6 · ME 10/7/5 · Copa America 5/3,5/2,5 · mistrzostwo 5 (× mnożnik ligi 1,0-0,5) · puchar 3 · Liga Mistrzów 8/5 · Puchar UEFA 5/3 · Liga Konferencji 2,5/1,5 · Złota Piłka i Piłkarz Roku 5/3/1.</p>
@@ -281,33 +256,38 @@
   </footer>
 </div>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie piłkarza" tabindex="-1"><img alt=""><div class="cap"></div></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Powiększone zdjęcie piłkarza" tabindex="-1">
+  <button type="button" class="lb-close" aria-label="Zamknij powiększenie">×</button>
+  <img alt="">
+  <div class="cap"></div>
+</div>
 
-<!-- przy zmianie wag w scoring.js podnies ?v= (cachebust silnika, jak przy players.json) -->
-<script src="scoring.js?v=2026-07-24"></script>
+<!-- przy zmianie wag w scoring.js podnies ?v= (cachebust silnika, taki sam w metodologia.html) -->
+<script src="scoring.js?v=2026-12-02"></script>
 <script>
 (function () {
   "use strict";
   var POS_LABEL = { GK: "Bramkarz", DEF: "Obrońca", MID: "Pomocnik", FWD: "Napastnik" };
   var POS_SHORT = { GK: "BR", DEF: "OBR", MID: "POM", FWD: "NAP" };
   var POS_ORDER = { GK: 0, DEF: 1, MID: 2, FWD: 3 };  // naturalna kolejnosc boiskowa (nie alfabetyczna)
-  var state = { players: [], sortKey: "total", sortDir: -1, pos: "ALL", q: "" };
+  var DEFAULT_DIR = { rank: 1, name: 1, position: 1, appearances: -1, goals: -1, total: -1 };
+  var state = { players: [], full: [], rankOf: {}, sortKey: "total", sortDir: -1, pos: "ALL", q: "" };
 
   function fmt(n) { return (Math.round(n * 10) / 10).toLocaleString("pl-PL"); }
 
   // ===== Stan widoku w adresie URL =====
   // Filtr, sortowanie i szukana fraza zapisuja sie w ?pos=&sort=&dir=&q=, zeby dalo sie
   // wyslac komus konkretny widok ("obroncy wg goli") i zeby cofniecie przegladarki dzialalo.
-  var SORT_KEYS = { rank: 1, name: 1, position: 1, appearances: 1, goals: 1, total: 1 };
   function readUrl() {
     var u = new URLSearchParams(location.search);
     var pos = (u.get("pos") || "ALL").toUpperCase();
     if (!POS_LABEL[pos] && pos !== "ALL") pos = "ALL";
     var sort = u.get("sort");
-    if (!SORT_KEYS[sort]) sort = "total";
+    if (!DEFAULT_DIR.hasOwnProperty(sort)) sort = "total";
+    var dirParam = u.get("dir");
     state.pos = pos;
     state.sortKey = sort;
-    state.sortDir = u.get("dir") === "asc" ? 1 : -1;
+    state.sortDir = dirParam === "asc" ? 1 : (dirParam === "desc" ? -1 : DEFAULT_DIR[sort]);
     state.q = u.get("q") || "";
   }
   function writeUrl(push) {
@@ -315,7 +295,7 @@
     if (state.pos !== "ALL") u.set("pos", state.pos);
     if (state.q) u.set("q", state.q);
     if (state.sortKey !== "total") u.set("sort", state.sortKey);
-    if (state.sortDir === 1) u.set("dir", "asc");
+    if (state.sortDir !== DEFAULT_DIR[state.sortKey]) u.set("dir", state.sortDir === 1 ? "asc" : "desc");
     var qs = u.toString();
     var url = location.pathname + (qs ? "?" + qs : "");
     history[push ? "pushState" : "replaceState"](null, "", url);
@@ -333,55 +313,65 @@
 
   // Wersja danych - PODNIES przy kazdej zmianie players.json (krok 8 procedury aktualizacji).
   // Reczna wersja zamiast Date.now(): swiezosc po deployu bez wylaczania cache na zawsze.
-  var DATA_V = "2026-07-25";
+  var DATA_V = "2026-12-02";
   fetch("data/players.json?v=" + DATA_V)
-    .then(function (r) { return r.json(); })
+    .then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
     .then(function (data) {
       state.players = (data.players || []).map(function (p) {
         var s = Scoring.scorePlayer(p);
         return {
-          name: p.name, position: p.position, appearances: p.appearances || 0,
-          goals: p.goals || 0, total: s.total, score: s, raw: p,
+          name: p.name, nameFold: fold(p.name), position: p.position,
+          appearances: p.appearances || 0, goals: p.goals || 0,
+          total: s.total, score: s, raw: p,
           complete: p.dataComplete !== false, source: p.source || ""
         };
       });
+      // Pelny ranking, miejsca, meta i podium liczymy RAZ po wczytaniu danych
+      state.full = state.players
+        .filter(function (p) { return p.complete; })
+        .slice()
+        .sort(function (a, b) {
+          return (b.total - a.total) ||
+            (b.score.trophyPts - a.score.trophyPts) ||
+            a.name.localeCompare(b.name, "pl");
+        });
+      state.rankOf = {};
+      state.full.forEach(function (p, i) { state.rankOf[p.name] = i + 1; });
+
+      renderMeta(state.full);
+      renderPodium(state.full);
       syncControls();
-      render();
+      renderTable();
     })
     .catch(function (e) {
       document.getElementById("tbody").innerHTML =
         '<tr><td colspan="6" class="loading">Błąd wczytywania danych: ' + esc(String(e)) + '</td></tr>';
     });
 
-  function ranked() {
-    return state.players.filter(function (p) { return p.complete; })
-      .slice().sort(function (a, b) { return b.total - a.total; });
-  }
-
-  function render() {
-    var full = ranked();
-    var rankOf = {};
-    full.forEach(function (p, i) { rankOf[p.name] = i + 1; });
-
-    renderMeta(full);
-    renderPodium(full);
+  function renderTable() {
+    var full = state.full;
+    var rankOf = state.rankOf;
+    var qFold = fold(state.q);
 
     var view = full.filter(function (p) {
       if (state.pos !== "ALL" && p.position !== state.pos) return false;
-      if (state.q && fold(p.name).indexOf(fold(state.q)) < 0) return false;
+      if (qFold && p.nameFold.indexOf(qFold) < 0) return false;
       return true;
     });
     view.sort(function (a, b) {
       var k = state.sortKey, dir = state.sortDir, av, bv;
       if (k === "rank") { av = rankOf[a.name]; bv = rankOf[b.name]; return (av - bv) * dir; }
-      if (k === "name") { return a.name.localeCompare(b.name) * dir; }
+      if (k === "name") { return a.name.localeCompare(b.name, "pl") * dir; }
       if (k === "position") { return ((POS_ORDER[a.position] || 0) - (POS_ORDER[b.position] || 0)) * dir || b.total - a.total; }
       av = a[k]; bv = b[k];
-      return (av - bv) * dir;
+      return (av - bv) * dir || rankOf[a.name] - rankOf[b.name];
     });
 
     var tb = document.getElementById("tbody");
-    tb.innerHTML = "";
+    var frag = document.createDocumentFragment();
     view.forEach(function (p) {
       var rk = rankOf[p.name];
       var tr = document.createElement("tr");
@@ -390,17 +380,24 @@
       tr.setAttribute("aria-expanded", "false");
       tr.innerHTML =
         '<td class="num rank ' + (rk <= 3 ? "top" : "") + '">' + rk + '</td>' +
-        '<td class="name"><span class="ncell"><span class="chev">▶</span>' + avatarHtml(p, "rowav") + esc(p.name) +
+        '<td class="name"><span class="ncell"><span class="chev" aria-hidden="true">▶</span>' + avatarHtml(p, "rowav", false) + esc(p.name) +
           (isActive(p) ? '<span class="livedot" title="Wciąż aktywny - pozycja może się jeszcze zmienić"></span>' : "") + '</span></td>' +
         '<td><span class="pos ' + p.position + '"><span class="full">' + POS_LABEL[p.position] + '</span><span class="abbr">' + POS_SHORT[p.position] + '</span></span></td>' +
         '<td class="num hide-sm">' + p.appearances + '</td>' +
         '<td class="num hide-sm">' + p.goals + '</td>' +
         '<td class="num total">' + fmt(p.total) + '</td>';
-      var det = document.createElement("tr");
-      det.className = "detail";
-      det.style.display = "none";
-      det.innerHTML = '<td colspan="6">' + breakdownHtml(p) + '</td>';
+      // Szczegoly budujemy LENIWIE dopiero przy pierwszym rozwinieciu wiersza
+      var det = null;
       function toggle() {
+        if (!det) {
+          det = document.createElement("tr");
+          det.className = "detail";
+          det.innerHTML = '<td colspan="6">' + breakdownHtml(p) + '</td>';
+          tr.parentNode.insertBefore(det, tr.nextSibling);
+          tr.classList.add("open");
+          tr.setAttribute("aria-expanded", "true");
+          return;
+        }
         var open = det.style.display !== "none";
         det.style.display = open ? "none" : "";
         tr.classList.toggle("open", !open);
@@ -410,10 +407,11 @@
       tr.addEventListener("keydown", function (e) {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
       });
-      tb.appendChild(tr);
-      tb.appendChild(det);
+      frag.appendChild(tr);
     });
+    tb.innerHTML = "";
     if (!view.length) tb.innerHTML = '<tr><td colspan="6" class="loading">Brak wyników.</td></tr>';
+    else tb.appendChild(frag);
     updateSortIndicators();
   }
 
@@ -424,17 +422,14 @@
       th.classList.toggle("sorted", active);
       th.setAttribute("aria-sort", active ? (state.sortDir < 0 ? "descending" : "ascending") : "none");
       var arr = th.querySelector(".arr");
-      if (!arr) { arr = document.createElement("span"); arr.className = "arr"; th.appendChild(arr); }
+      if (!arr) { arr = document.createElement("span"); arr.className = "arr"; arr.setAttribute("aria-hidden", "true"); th.appendChild(arr); }
       arr.textContent = active ? (state.sortDir < 0 ? "▼" : "▲") : "▾";
     });
   }
 
-  // Gracz "zweryfikowany" = ma zebrany dorobek trofeow z latami (pole detail wg Wikipedii).
   function isVerified(p) { return !!(p.raw && p.raw.detail); }
-  // Gracz "aktywny" = wciaz gra (pole active wg infoboxu Wikipedii) - pozycja moze sie jeszcze zmienic.
   function isActive(p) { return !!(p.raw && p.raw.active); }
 
-  var PLACE_LABEL = { win: "1.", final: "fin.", semi: "1/2", first: "1.", second: "2.", third: "3." };
   var NAT_KEYS = { league: 1, natCup: 1, leagueCup: 1, natSupercup: 1 };
   function derivation(key, val, raw) {
     // krajowe kategorie z rozbiciem per liga: "Niemcy 13×3" (efektywna waga = baza × mnoznik ligi)
@@ -446,7 +441,7 @@
       }
       return parts.join(" + ");
     }
-    // buduje napis typu "2×7 + 1×5" z liczb zdobyc i wag
+    // buduje napis typu "2×8 + 1×5" z liczb zdobyc i wag
     var w = Scoring.WEIGHTS[key];
     if (val == null) return "";
     if (typeof w === "number") {
@@ -469,18 +464,18 @@
   function breakdownHtml(p) {
     var s = p.score, rows = "", counts = (p.raw && p.raw.style !== "legacy") ? (p.raw.counts || {}) : null;
     var natApp = p.raw && p.raw.natApp, natGoals = p.raw && p.raw.natGoals;
-    rows += liRow("Występy (" + p.appearances + ")", s.appPts, p.appearances + "÷35", clubNatSplit(natApp, p.appearances));
+    rows += liRow("Występy (" + p.appearances + ")", s.appPts, p.appearances + "÷" + Scoring.WEIGHTS.appearancesPer, clubNatSplit(natApp, p.appearances));
     rows += liRow("Gole (" + p.goals + ", " + POS_SHORT[p.position] + ")", s.goalPts, p.goals ? (p.goals + "÷" + Scoring.goalDivisor(p.position)) : "", clubNatSplit(natGoals, p.goals));
     s.categories.forEach(function (c) {
       rows += liRow(c.label, c.points, counts ? derivation(c.key, counts[c.key], p.raw) : "");
     });
     var src = p.source ? '<div class="src">Źródło: <a href="' + esc(p.source) + '" target="_blank" rel="noopener">Wikipedia</a></div>' : "";
     return '<div class="bd">' +
-           '<div class="bd-head">' + avatarHtml(p, "avatar") +
+           '<div class="bd-head">' + avatarHtml(p, "avatar", true) +
              '<div><div class="hname">' + esc(p.name) + '</div>' +
              '<div><span class="pos ' + p.position + '">' + POS_LABEL[p.position] + '</span> · ' +
              'razem <span class="hsum">' + fmt(s.total) + '</span> pkt</div></div></div>' +
-           '<h4>Rozbicie punktów</h4>' +
+           '<h3>Rozbicie punktów</h3>' +
            '<div class="grid">' + rows + '</div>' + detailHtml(p) +
            (isActive(p) ? '<div class="activenote">● Piłkarz wciąż aktywny - jego dorobek (a więc i pozycja w rankingu) może się jeszcze zmienić.</div>' : "") +
            src + '</div>';
@@ -495,7 +490,7 @@
       var arr = d[c.key];
       if (arr && arr.length) rows += '<div class="detline"><b>' + esc(c.label) + ':</b> ' + esc(arr.join("; ")) + '</div>';
     });
-    return rows ? '<h4>Trofea i lata</h4><div class="detbox">' + rows + '</div>' : "";
+    return rows ? '<h3>Trofea i lata</h3><div class="detbox">' + rows + '</div>' : "";
   }
   function liRow(label, pts, deriv, split) {
     var d = deriv ? ' <span class="deriv">(' + esc(deriv) + ')</span>' : "";
@@ -506,8 +501,8 @@
     var verified = state.players.filter(isVerified).length;
     var active = state.players.filter(isActive).length;
     var parts = [full.length + " sklasyfikowanych"];
-    if (verified) parts.push(verified + " z pełnym dorobkiem trofeów");
-    if (active) parts.push('<span class="livedot" style="animation:none;margin:0 4px 0 0"></span>' + active + ' wciąż aktywnych (mogą zmienić pozycję)');
+    if (verified && verified < full.length) parts.push(verified + " z pełnym dorobkiem trofeów");
+    if (active) parts.push('<span class="livedot" style="animation:none;margin:0 4px 0 0" aria-hidden="true"></span>' + active + ' wciąż aktywnych (mogą zmienić pozycję)');
     parts.push("sortuj klikając nagłówek kolumny");
     document.getElementById("meta").innerHTML = parts.join(" · ");
   }
@@ -519,7 +514,7 @@
     el.innerHTML = order.map(function (idx) {
       var p = full[idx], place = idx + 1;
       return '<div class="pod p' + place + '"><div class="rankbadge">' + place + '</div>' +
-        avatarHtml(p, "avatar") +
+        avatarHtml(p, "avatar", true) +
         '<div class="pscore">' + fmt(p.total) + '</div>' +
         '<div class="pname">' + esc(p.name) + '</div>' +
         '<div class="psub"><span class="pos ' + p.position + '">' + POS_SHORT[p.position] + '</span> · ' +
@@ -532,46 +527,51 @@
   // Folding diakrytykow do wyszukiwania: "modric" znajdzie "Modrić", "muller" - "Müllera".
   // NFD rozklada znaki na baze+akcent; "ł" sie nie rozklada, wiec mapowane osobno (jak w tools/).
   function fold(s) {
-    return String(s).toLowerCase().replace(/ł/g, "l")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "");
+    return String(s).toLowerCase().replace(/\u0142/g, "l")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
   // Awatary: miniaturka WebP z img/thumb/ (tools/make_thumbs.py); lightbox dostaje oryginal.
   function thumbUrl(photo) {
     return photo.replace(/^img\//, "img/thumb/").replace(/\.(jpe?g|png)$/i, ".webp");
   }
-  function avatarHtml(p, cls) {
+  function avatarHtml(p, cls, zoomable) {
     var photo = p.raw && p.raw.photo, initial = esc(p.name.charAt(0));
     var dim = cls === "rowav" ? 34 : 104;   // width/height = brak skoku layoutu przy dogrywaniu
     if (photo) {
+      var a11y = zoomable ? ' tabindex="0" role="button" aria-label="Powiększ zdjęcie: ' + esc(p.name) + '"' : "";
       return '<img class="' + cls + '" loading="lazy" width="' + dim + '" height="' + dim +
-        '" alt="' + esc(p.name) +
-        '" src="' + esc(thumbUrl(photo)) + '" data-full="' + esc(photo) +
+        '" alt="' + esc(p.name) + '"' + a11y +
+        ' src="' + esc(thumbUrl(photo)) + '" data-full="' + esc(photo) +
         '" data-name="' + esc(p.name) + '" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'' +
         cls + ' avatar-ph\',textContent:this.dataset.ph}))" data-ph="' + initial + '">';
     }
     return '<div class="' + cls + ' avatar-ph">' + initial + '</div>';
   }
 
-  // Wpisywanie w szukajke tylko podmienia adres (replaceState) - inaczej kazda litera
-  // wpadalaby osobno do historii i Wstecz trzeba by klikac kilkanascie razy.
+  // Wpisywanie w szukajke z lekkim debounce + replaceState (nie zasmieca historii Wstecz).
+  var searchTimer = null;
   document.getElementById("q").addEventListener("input", function (e) {
-    state.q = e.target.value; writeUrl(false); render();
+    state.q = e.target.value;
+    writeUrl(false);
+    clearTimeout(searchTimer);
+    if (!state.q) { renderTable(); return; }
+    searchTimer = setTimeout(renderTable, 70);
   });
   document.getElementById("posfilter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
     state.pos = b.dataset.pos;
     syncControls();
     writeUrl(true);
-    render();
+    renderTable();
   });
   document.querySelectorAll("thead th[data-sort]").forEach(function (th) {
     function sortBy() {
       var k = th.dataset.sort;
       if (state.sortKey === k) state.sortDir *= -1;
-      else { state.sortKey = k; state.sortDir = (k === "name" || k === "position") ? 1 : -1; }
+      else { state.sortKey = k; state.sortDir = DEFAULT_DIR[k]; }
       writeUrl(true);
-      render();
+      renderTable();
     }
     th.addEventListener("click", sortBy);
     th.addEventListener("keydown", function (e) {
@@ -579,10 +579,18 @@
     });
   });
 
-  // Lightbox: klik w zdjecie powieksza (i nie rozwija wiersza); Esc lub klik zamyka,
-  // fokus wraca do elementu sprzed otwarcia
-  var lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector(".cap");
+  // Lightbox: klik albo Enter/Spacja na zdjeciu powieksza; Esc / przycisk X / tlo zamyka,
+  // focus trap utrzymuje Tab w oknie dialogowym, a po zamknieciu fokus wraca do wyzwalacza.
+  var lb = document.getElementById("lb"), lbImg = lb.querySelector("img"),
+      lbCap = lb.querySelector(".cap"), lbClose = lb.querySelector(".lb-close");
   var lbReturnFocus = null;
+  function openLb(img) {
+    lbReturnFocus = img;
+    lbImg.src = img.dataset.full; lbImg.alt = img.dataset.name || "";
+    lbCap.textContent = img.dataset.name || "";
+    lb.classList.add("open");
+    lbClose.focus();
+  }
   function closeLb() {
     if (!lb.classList.contains("open")) return;
     lb.classList.remove("open"); lbImg.src = ""; lbImg.alt = "";
@@ -593,20 +601,29 @@
     var img = e.target.closest && e.target.closest("img.avatar");
     if (img && img.dataset.full) {
       e.stopPropagation();
-      lbReturnFocus = document.activeElement;
-      lbImg.src = img.dataset.full; lbImg.alt = img.dataset.name || "";
-      lbCap.textContent = img.dataset.name || "";
-      lb.classList.add("open");
-      lb.focus();
+      openLb(img);
     }
   }, true);
-  lb.addEventListener("click", closeLb);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") { e.preventDefault(); closeLb(); }
+      else if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); }
+      return;
+    }
+    var img = e.target.closest && e.target.closest("img.avatar");
+    if (img && img.dataset.full && (e.key === "Enter" || e.key === " ")) {
+      e.preventDefault();
+      e.stopPropagation();
+      openLb(img);
+    }
+  });
+  lbClose.addEventListener("click", function (e) { e.stopPropagation(); closeLb(); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
 
   // Wstecz/Dalej przywraca widok zapisany w adresie
   window.addEventListener("popstate", function () {
     readUrl(); syncControls();
-    if (state.players.length) render();
+    if (state.full.length) renderTable();
   });
 })();
 </script>

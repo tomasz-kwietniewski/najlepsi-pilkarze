@@ -5,25 +5,34 @@ Wejście: JSON {"Nazwa": {"active": bool, "lastClub":..., "lastYears":...}, ...}
 Dodaje active tylko gdy True (emeryci bez pola - render traktuje brak jako nieaktywny).
 Uzycie: python tools/merge_active.py public/data/players.json active.json [--dry-run]
 """
-import json, sys, unicodedata
+import argparse
+import os
+import sys
 
-def norm(s):
-    s = s.replace(u"ł", "l").replace(u"Ł", "L")
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold().strip()
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import load_json, norm, save_json  # noqa: E402
+
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dry = "--dry-run" in sys.argv
-    data = json.load(open(args[0], encoding="utf-8"))
-    act = json.load(open(args[1], encoding="utf-8"))
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Aktualizuje pole active w players.json.")
+    ap.add_argument("players_path", help="Sciezka do players.json")
+    ap.add_argument("active_path", help="Sciezka do active.json")
+    ap.add_argument("--dry-run", action="store_true", help="Tylko podglad bez zapisu")
+    args = ap.parse_args()
+
+    data = load_json(args.players_path)
+    act = load_json(args.active_path)
     by_norm = {norm(p["name"]): p for p in data["players"]}
     active_list, unknown = [], []
     for name, v in act.items():
         p = by_norm.get(norm(name))
         if not p:
-            unknown.append(name); continue
+            unknown.append(name)
+            continue
         if v.get("active") is None:
-            unknown.append(name + " (brak danych: " + str(v.get("lastYears")) + ")"); continue
+            unknown.append(name + " (brak danych: " + str(v.get("lastYears")) + ")")
+            continue
         if v.get("active"):
             p["active"] = True
             active_list.append(p["name"] + " [" + str(v.get("lastClub")) + " " + str(v.get("lastYears")) + "]")
@@ -36,10 +45,12 @@ def main():
         print("BEZ DANYCH / nierozpoznani:")
         for u in unknown:
             print("  ?", u)
-    if dry:
-        print("(--dry-run: bez zapisu)"); return
-    json.dump(data, open(args[0], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("Zapisano", args[0])
+    if args.dry_run:
+        print("(--dry-run: bez zapisu)")
+        return
+    save_json(args.players_path, data, indent=1)
+    print("Zapisano", args.players_path)
+
 
 if __name__ == "__main__":
     main()

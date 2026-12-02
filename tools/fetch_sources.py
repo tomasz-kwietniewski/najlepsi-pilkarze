@@ -2,30 +2,26 @@
 """
 fetch_sources.py - uzupelnia brakujace pole `source` (link do artykulu na en.wikipedia).
 
-Gracze z kohorty legacy (migracja z arkusza 2010) nie mieli zapisanego zrodla, wiec strona
-nie pokazywala im linku "Zrodlo: Wikipedia". Skrypt szuka artykulu przez API i WERYFIKUJE
-kandydata, zanim cokolwiek zapisze:
-  - KAZDY czlon nazwiska musi wystapic w tytule artykulu (bez tego wyszukiwarka podsuwa
-    krewnych: dla "Paolo Maldini" trafial syn Daniel, dla "Zinedine Zidane" syn Luca),
+Szuka artykulu przez API i WERYFIKUJE kandydata, zanim cokolwiek zapisze:
+  - KAZDY czlon nazwiska musi wystapic w tytule artykulu (ochrona przed krewnymi),
   - opis/streszczenie musi mowic o pilkarzu (footballer / football player / manager...),
-  - artykul nie moze byc juz uzyty przez innego gracza (ochrona przed imiennikami:
-    "Luis Suarez" z lat 60. to inny czlowiek niz Urugwajczyk).
+  - artykul nie moze byc juz uzyty przez innego gracza (ochrona przed imiennikami).
 Nazwy spolszczone (Szewczenko, Nedved) maja jawny alias - nie zgaduj ich wyszukiwarka.
 
 Domyslnie DRY-RUN: wypisuje propozycje z opisem do przejrzenia. Zapis dopiero z --apply.
 Uzycie: python tools/fetch_sources.py [--apply] [--players public/data/players.json]
 """
+import argparse
 import json
 import os
 import sys
 import time
-import unicodedata
 import urllib.parse
 import urllib.request
 
-sys.stdout.reconfigure(encoding="utf-8")
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-UA = "najlepsi-pilkarze/1.0 (https://najlepsipilkarze.tomaszkwietniewski.pl; hobby)"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import PLAYERS_PATH, UA, load_json, norm, save_json  # noqa: E402
+
 API = "https://en.wikipedia.org/w/api.php"
 PAUSE = 1.5
 
@@ -41,11 +37,6 @@ FOOT_WORDS = ("footballer", "football player", "football manager", "football coa
               "goalkeeper", "soccer", "plays as a", "played as a")
 
 
-def norm(s):
-    s = s.replace(u"ł", "l").replace(u"Ł", "L")
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold().strip()
-
-
 def name_tokens(name):
     """Czlony nazwy bez nawiasow: "Ronaldo (R9)" -> ["ronaldo"]."""
     base = name.split("(")[0]
@@ -58,7 +49,8 @@ def api(params):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for attempt in range(5):
         try:
-            return json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
         except Exception as e:
             if attempt == 4:
                 raise
@@ -78,7 +70,7 @@ def candidates(name):
 
 
 def describe(title):
-    """(opis, czy_pilkarz) na podstawie shortdesc + poczatku artykulu."""
+    """(tytul, opis, czy_pilkarz) na podstawie shortdesc + poczatku artykulu."""
     res = api({"action": "query", "prop": "extracts|description", "exintro": 1,
                "explaintext": 1, "titles": title, "redirects": 1})
     pages = res.get("query", {}).get("pages", [])
@@ -92,12 +84,13 @@ def describe(title):
 
 
 def main():
-    apply = "--apply" in sys.argv
-    argv = sys.argv[1:]
-    players_path = argv[argv.index("--players") + 1] if "--players" in argv \
-        else os.path.join(ROOT, "public", "data", "players.json")
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Uzupelnia brakujace pole source w players.json.")
+    ap.add_argument("--apply", action="store_true", help="Zapisz znalezione zrodla")
+    ap.add_argument("--players", default=PLAYERS_PATH, help="Sciezka do players.json")
+    args = ap.parse_args()
 
-    data = json.load(open(players_path, encoding="utf-8"))
+    data = load_json(args.players)
     used = {(p.get("source") or "").strip() for p in data["players"] if (p.get("source") or "").strip()}
     missing = [p for p in data["players"] if not (p.get("source") or "").strip()]
     print("Graczy bez source: %d\n" % len(missing))
@@ -140,13 +133,16 @@ def main():
     if problems:
         print("Bez dopasowania (uzupelnij recznie):", ", ".join(problems))
 
-    if not apply:
+    if not args.apply:
         print("\n(dry-run - nic nie zapisano; uruchom z --apply)")
+        return
+    if not found:
+        print("\nBrak zmian do zapisania.")
         return
     for p, url, _t, _d in found:
         p["source"] = url
-    json.dump(data, open(players_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("\nZAPISANO %s - uzupelniono source u %d graczy." % (players_path, len(found)))
+    save_json(args.players, data, indent=1)
+    print("\nZAPISANO %s - uzupelniono source u %d graczy." % (args.players, len(found)))
 
 
 if __name__ == "__main__":

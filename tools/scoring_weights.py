@@ -17,8 +17,13 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _SCORING_JS = os.path.join(_HERE, "..", "public", "scoring.js")
 
 
+def _read_src(path=None):
+    with open(path or _SCORING_JS, encoding="utf-8") as f:
+        return f.read()
+
+
 def load_weights(path=None):
-    src = open(path or _SCORING_JS, encoding="utf-8").read()
+    src = _read_src(path)
     m = re.search(r"var\s+WEIGHTS\s*=\s*(\{.*?\n\s*\});", src, re.S)
     if not m:
         raise RuntimeError("Nie znaleziono obiektu WEIGHTS w scoring.js")
@@ -32,7 +37,7 @@ def load_weights(path=None):
 def load_league_mult(path=None):
     """Mnoznik sily ligi z scoring.js (klucze juz w cudzyslowach: "Anglia": 1.0).
     Brak dopasowania = twardy blad. Ciche {} oznaczaloby liczenie bez mnoznika."""
-    src = open(path or _SCORING_JS, encoding="utf-8").read()
+    src = _read_src(path)
     m = re.search(r"var\s+LEAGUE_MULT\s*=\s*(\{.*?\n\s*\});", src, re.S)
     if not m:
         raise RuntimeError("Nie znaleziono obiektu LEAGUE_MULT w scoring.js")
@@ -44,7 +49,7 @@ def load_league_mult(path=None):
 def load_trophy_keys(path=None):
     """Lista kategorii trofeow z tablicy CATEGORIES w scoring.js (kolejnosc zachowana).
     Czytana z pliku zamiast recznej kopii - nowa kategoria w JS nie moze zginac po cichu."""
-    src = open(path or _SCORING_JS, encoding="utf-8").read()
+    src = _read_src(path)
     m = re.search(r"var\s+CATEGORIES\s*=\s*\[(.*?)\n\s*\];", src, re.S)
     if not m:
         raise RuntimeError("Nie znaleziono tablicy CATEGORIES w scoring.js")

@@ -8,7 +8,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Paolo_Maldini",
-   "notes": "",
    "photo": "img/paolo-maldini.jpg",
    "counts": {
     "wc": {
@@ -115,7 +114,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Lu%C3%ADs_Figo",
-   "notes": "",
    "photo": "img/luis-figo.jpg",
    "counts": {
     "wc": {
@@ -276,7 +274,6 @@
      "third": 0
     }
    },
-   "notes": "13x PL, 4x FA Cup, 2x LM (1999, 2008), CWC 1991, Interkont. 1999 + Klubowe MŚ 2008.",
    "source": "https://en.wikipedia.org/wiki/Ryan_Giggs",
    "photo": "img/ryan-giggs.jpg",
    "detail": {
@@ -327,7 +324,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Roberto_Carlos",
-   "notes": "",
    "photo": "img/roberto-carlos.jpg",
    "counts": {
     "wc": {
@@ -425,7 +421,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Zinedine_Zidane",
-   "notes": "",
    "photo": "img/zinedine-zidane.jpg",
    "counts": {
     "wc": {
@@ -539,7 +534,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Fernando_Hierro",
-   "notes": "",
    "photo": "img/fernando-hierro.jpg",
    "counts": {
     "wc": {
@@ -628,7 +622,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ronaldo_%28Brazilian_footballer%29",
-   "notes": "",
    "photo": "img/ronaldo-r9.jpg",
    "counts": {
     "wc": {
@@ -741,7 +734,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Laurent_Blanc",
-   "notes": "",
    "photo": "img/laurent-blanc.jpg",
    "counts": {
     "wc": {
@@ -881,7 +873,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Thierry_Henry",
-   "notes": "FIX Henry euro final=0 (nie dublowac ME2000 win). league4=Ligue1+2 Premier+La Liga top. MS1998. NY Red Bulls(MLS) wystepy odjac. ZASTEPUJE legacy Thierry Henry.",
    "photo": "img/thierry-henry.jpg",
    "detail": {
     "wc": [
@@ -892,7 +883,7 @@
      "2000 (mistrz)"
     ],
     "league": [
-     "Monaco: 1997",
+     "AS Monaco: 1997",
      "Arsenal: 2002, 2004",
      "Barcelona: 2009, 2010"
     ],
@@ -952,7 +943,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Bixente_Lizarazu",
-   "notes": "",
    "photo": "img/bixente-lizarazu.jpg",
    "counts": {
     "wc": {
@@ -1049,7 +1039,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Oliver_Kahn",
-   "notes": "",
    "photo": "img/oliver-kahn.jpg",
    "counts": {
     "wc": {
@@ -1153,7 +1142,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Dennis_Bergkamp",
-   "notes": "",
    "photo": "img/denis-bergkamp.jpg",
    "counts": {
     "wc": {
@@ -1306,7 +1294,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Clarence_Seedorf",
-   "notes": "FIX ucl final=0 (nie dublowac 4 wygranych). league5=2 Ajax+1 Real+2 Milan top. MS1998 polfinal, 3 polfinaly ME. Botafogo(br) wystepy odjac. ZASTEPUJE legacy Clarence Seedorf.",
    "photo": "img/clarence-seedorf.jpg",
    "detail": {
     "wc": [
@@ -1415,7 +1402,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Edwin_van_der_Sar",
-   "notes": "",
    "photo": "img/edwin-van-der-sar.jpg",
    "detail": {
     "wc": [
@@ -1529,7 +1515,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Deco",
-   "notes": "",
    "photo": "img/deco.jpg",
    "natApp": 75,
    "natGoals": 5,
@@ -1635,7 +1620,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/David_Beckham",
-   "notes": "",
    "photo": "img/david-beckham.jpg",
    "natApp": 115,
    "natGoals": 17,
@@ -1689,7 +1673,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Pavel_Nedv%C4%9Bd",
-   "notes": "",
    "photo": "img/pavel-nedved.jpg",
    "counts": {
     "wc": {
@@ -1788,7 +1771,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Frank_de_Boer",
-   "notes": "",
    "photo": "img/frank-de-boer.jpg",
    "counts": {
     "wc": {
@@ -1890,7 +1872,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Didier_Deschamps",
-   "notes": "",
    "photo": "img/didier-deschamps.jpg",
    "counts": {
     "wc": {
@@ -1997,7 +1978,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Roy_Keane",
-   "notes": "",
    "photo": "img/roy-keane.jpg",
    "counts": {
     "wc": {
@@ -2083,7 +2063,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Marcel_Desailly",
-   "notes": "",
    "photo": "img/marcel-desailly.jpg",
    "counts": {
     "wc": {
@@ -2224,7 +2203,6 @@
      "third": 1
     }
    },
-   "notes": "Gole skorygowane do 238 (205 klub + 33 reprezentacja). Copa Libertadores/Confed Cup bez slotu.",
    "source": "https://en.wikipedia.org/wiki/Ronaldinho",
    "photo": "img/ronaldinho.jpg",
    "natApp": 97,
@@ -2274,7 +2252,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Cafu",
-   "notes": "",
    "photo": "img/cafu.jpg",
    "counts": {
     "wc": {
@@ -2334,7 +2311,7 @@
      "1999 (mistrz)"
     ],
     "league": [
-     "Roma: 2001",
+     "AS Roma: 2001",
      "AC Milan: 2004"
     ],
     "natSupercup": [
@@ -2414,7 +2391,6 @@
      "third": 2
     }
    },
-   "notes": "5x Złota Piłka, 5x LM (+ finał 2009), ME 2016. Mistrzostwa skorygowane do 7 (3 PL + 2 La Liga + 2 Serie A; ligi saudyjskiej NIE zdobył). Puchar ligi 2 (2006, 2009). Występy/gole przybliżone (Wikipedia: ponad 1300/970).",
    "source": "https://en.wikipedia.org/wiki/Cristiano_Ronaldo",
    "photo": "img/cristiano-ronaldo.jpg",
    "detail": {
@@ -2440,7 +2416,7 @@
      "Manchester United: 2006, 2009"
     ],
     "natSupercup": [
-     "Sporting: 2002",
+     "Sporting CP: 2002",
      "Manchester United: 2007",
      "Real Madryt: 2012, 2017",
      "Juventus: 2018, 2020"
@@ -2515,7 +2491,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Lilian_Thuram",
-   "notes": "",
    "photo": "img/lilian-thuram.jpg",
    "counts": {
     "wc": {
@@ -2577,7 +2552,7 @@
      "Juventus: 2002, 2003"
     ],
     "natCup": [
-     "Monaco: 1991",
+     "AS Monaco: 1991",
      "Parma: 1999"
     ],
     "natSupercup": [
@@ -2651,7 +2626,6 @@
      "semi": 1
     }
    },
-   "notes": "8x Złota Piłka, MŚ 2022; Copa America (2x mistrz, 3x finał, 1x półfinał) w kategorii copa (połowa wag ME). 12 mistrzostw (10 La Liga + 2 Ligue 1), 4x LM.",
    "source": "https://en.wikipedia.org/wiki/Lionel_Messi",
    "photo": "img/lionel-messi.jpg",
    "detail": {
@@ -2670,14 +2644,14 @@
     ],
     "league": [
      "Barcelona: 2005, 2006, 2009, 2010, 2011, 2013, 2015, 2016, 2018, 2019",
-     "PSG: 2022, 2023"
+     "Paris Saint-Germain: 2022, 2023"
     ],
     "natCup": [
      "Barcelona: 2009, 2012, 2015, 2016, 2017, 2018, 2021"
     ],
     "natSupercup": [
      "Barcelona: 2005, 2006, 2009, 2010, 2011, 2013, 2016, 2018",
-     "PSG: 2022"
+     "Paris Saint-Germain: 2022"
     ],
     "ucl": [
      "Barcelona: 2006, 2009, 2011, 2015"
@@ -2787,7 +2761,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Filippo_Inzaghi",
-   "notes": "",
    "photo": "img/filippo-inzaghi.jpg",
    "natApp": 57,
    "natGoals": 25,
@@ -2838,7 +2811,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Peter_Schmeichel",
-   "notes": "",
    "photo": "img/peter-schmeichel.jpg",
    "counts": {
     "wc": {
@@ -2937,7 +2909,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Rivaldo",
-   "notes": "",
    "photo": "img/rivaldo.jpg",
    "counts": {
     "wc": {
@@ -3079,7 +3050,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Javier_Zanetti",
-   "notes": "",
    "photo": "img/javier-zanetti.jpg",
    "natApp": 145,
    "natGoals": 5,
@@ -3172,7 +3142,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Frank_Lampard",
-   "notes": "",
    "photo": "img/frank-lampard.jpg",
    "natApp": 106,
    "natGoals": 29,
@@ -3226,7 +3195,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Jaap_Stam",
-   "notes": "",
    "photo": "img/jaap-stam.jpg",
    "counts": {
     "wc": {
@@ -3277,16 +3245,16 @@
    "natGoals": 3,
    "detail": {
     "league": [
-     "PSV: 1997",
+     "PSV Eindhoven: 1997",
      "Manchester United: 1999, 2000, 2001"
     ],
     "natCup": [
-     "PSV: 1996",
+     "PSV Eindhoven: 1996",
      "Lazio: 2004",
      "Ajax: 2007"
     ],
     "natSupercup": [
-     "PSV: 1996, 1997",
+     "PSV Eindhoven: 1996, 1997",
      "Ajax: 2006, 2007"
     ],
     "ucl": [
@@ -3326,7 +3294,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Pep_Guardiola",
-   "notes": "",
    "photo": "img/pep-guardiola.jpg",
    "counts": {
     "wc": {
@@ -3460,7 +3427,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ruud_van_Nistelrooy",
-   "notes": "",
    "photo": "img/ruud-van-nistelrooy.jpg",
    "natApp": 70,
    "natGoals": 35,
@@ -3512,7 +3478,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Andriy_Shevchenko",
-   "notes": "",
    "photo": "img/andrij-szewczenko.jpg",
    "counts": {
     "wc": {
@@ -3661,7 +3626,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Iker_Casillas",
-   "notes": "",
    "photo": "img/iker-casillas.jpg",
    "natApp": 167,
    "natGoals": 0,
@@ -3761,7 +3725,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gianluigi_Buffon",
-   "notes": "",
    "photo": "img/gianluigi-buffon.jpg",
    "detail": {
     "wc": [
@@ -3772,7 +3735,7 @@
     ],
     "league": [
      "Juventus: 2002, 2003, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2020",
-     "PSG: 2019"
+     "Paris Saint-Germain: 2019"
     ],
     "natCup": [
      "Parma: 1999",
@@ -3781,7 +3744,7 @@
     "natSupercup": [
      "Parma: 1999",
      "Juventus: 2002, 2003, 2012, 2013, 2015, 2018, 2020",
-     "PSG: 2018"
+     "Paris Saint-Germain: 2018"
     ],
     "ucl": [
      "Juventus 2003 (finał)",
@@ -3864,7 +3827,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Nicolas_Anelka",
-   "notes": "",
    "photo": "img/nicolas-anelka.jpg",
    "natApp": 69,
    "natGoals": 14,
@@ -3911,7 +3873,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Juan_Sebasti%C3%A1n_Ver%C3%B3n",
-   "notes": "",
    "photo": "img/juan-sebastian-veron.jpg",
    "counts": {
     "wc": {
@@ -4050,7 +4011,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Michael_Owen",
-   "notes": "",
    "photo": "img/michael-owen.jpg",
    "natApp": 89,
    "natGoals": 40,
@@ -4105,7 +4065,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Alan_Shearer",
-   "notes": "",
    "photo": "img/alan-shearer.jpg",
    "counts": {
     "wc": {
@@ -4227,7 +4186,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Robert_Lewandowski",
-   "notes": "",
    "photo": "img/robert-lewandowski.jpg",
    "detail": {
     "league": [
@@ -4289,7 +4247,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Jerzy_Dudek",
-   "notes": "",
    "photo": "img/jerzy-dudek.jpg",
    "counts": {
     "wc": {
@@ -4431,7 +4388,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Roberto_Baggio",
-   "notes": "wloskie top. MS1994 final,MS1990 polfinal. Zlota Pilka1993. ZASTEPUJE legacy Roberto Baggio.",
    "photo": "img/roberto-baggio.jpg",
    "natApp": 56,
    "natGoals": 27,
@@ -4521,7 +4477,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Fabio_Cannavaro",
-   "notes": "Tytuly Serie A Juventusu (2005,2006) odebrane w Calciopoli - nie liczone; league=2 (La Liga Real 2007,2008).",
    "photo": "img/fabio-cannavaro.jpg",
    "natApp": 136,
    "natGoals": 2,
@@ -4617,7 +4572,6 @@
      "third": 0
     }
    },
-   "notes": "Serie A 2004 + La Liga 2012; UCL 2007; Klubowe MŚ 2007; Ballon d'Or 2007 + FIFA WPY 2007.",
    "source": "https://en.wikipedia.org/wiki/Kak%C3%A1",
    "photo": "img/kaka.jpg",
    "natApp": 92,
@@ -4718,7 +4672,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Fernando_Torres",
-   "notes": "",
    "photo": "img/fernando-torres.jpg",
    "natApp": 110,
    "natGoals": 38,
@@ -4806,7 +4759,6 @@
      "third": 1
     }
    },
-   "notes": "MŚ 2010, ME 2008+2012, 4x LM, 8 La Liga + 1 liga Kataru. Trofea Al Sadd tylko z okresu gry (bez trenerskich).",
    "source": "https://en.wikipedia.org/wiki/Xavi_(footballer,_born_1980)",
    "photo": "img/xavi.jpg",
    "detail": {
@@ -4911,7 +4863,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Steven_Gerrard",
-   "notes": "",
    "photo": "img/steven-gerrard.jpg",
    "natApp": 114,
    "natGoals": 21,
@@ -5004,7 +4955,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Samuel_Eto%27o",
-   "notes": "",
    "photo": "img/samuel-eto-o.jpg",
    "natApp": 118,
    "natGoals": 56,
@@ -5101,7 +5051,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gabriel_Batistuta",
-   "notes": "",
    "photo": "img/gabriel-batistuta.jpg",
    "natApp": 78,
    "natGoals": 56,
@@ -5111,14 +5060,14 @@
      "1993 (mistrz)"
     ],
     "league": [
-     "Roma: 2001"
+     "AS Roma: 2001"
     ],
     "natCup": [
      "Fiorentina: 1996"
     ],
     "natSupercup": [
      "Fiorentina: 1996",
-     "Roma: 2001"
+     "AS Roma: 2001"
     ],
     "fifa": [
      "1999 (3.)"
@@ -5189,7 +5138,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Zlatan_Ibrahimovi%C4%87",
-   "notes": "",
    "photo": "img/zlatan-ibrahimovic.jpg",
    "natApp": 122,
    "natGoals": 62,
@@ -5302,7 +5250,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Fernando_Morientes",
-   "notes": "",
    "photo": "img/fernando-morientes.jpg",
    "natApp": 47,
    "natGoals": 27,
@@ -5322,7 +5269,7 @@
     ],
     "ucl": [
      "Real Madryt: 1998, 2000, 2002",
-     "Monaco 2004 (finał)"
+     "AS Monaco 2004 (finał)"
     ],
     "euroSupercup": [
      "Liverpool: 2005"
@@ -5400,7 +5347,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/David_Trezeguet",
-   "notes": "",
    "photo": "img/david-trezeguet.jpg",
    "natApp": 71,
    "natGoals": 34,
@@ -5413,11 +5359,11 @@
      "2000 (mistrz)"
     ],
     "league": [
-     "Monaco: 1997, 2000",
+     "AS Monaco: 1997, 2000",
      "Juventus: 2002, 2003"
     ],
     "natSupercup": [
-     "Monaco: 1997",
+     "AS Monaco: 1997",
      "Juventus: 2003"
     ]
    },
@@ -5485,7 +5431,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gaizka_Mendieta",
-   "notes": "",
    "photo": "img/gaizka-mendieta.jpg",
    "natApp": 40,
    "natGoals": 8,
@@ -5571,7 +5516,6 @@
      "third": 0
     }
    },
-   "notes": "MŚ 2010 (gol w finale), ME 2008+2012, 4x LM, 9 La Liga. Złota Piłka 2. 2010, 3. 2012.",
    "source": "https://en.wikipedia.org/wiki/Andr%C3%A9s_Iniesta",
    "photo": "img/andres-iniesta.jpg",
    "detail": {
@@ -5672,7 +5616,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Rio_Ferdinand",
-   "notes": "",
    "photo": "img/rio-ferdinand.jpg",
    "natApp": 81,
    "natGoals": 3,
@@ -5758,7 +5701,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Wayne_Rooney",
-   "notes": "",
    "photo": "img/wayne-rooney.jpg",
    "natApp": 120,
    "natGoals": 53,
@@ -5853,7 +5795,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Patrick_Vieira",
-   "notes": "Liga 6 = 3 Premier (Arsenal) + 3 Serie A (Inter); tytul Juventusu anulowany.",
    "photo": "img/patrick-vieira.jpg",
    "natApp": 107,
    "natGoals": 6,
@@ -5949,7 +5890,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Didier_Drogba",
-   "notes": "Galatasaray (Turcja) wykluczony (nie top-7): odjeto 37 wyst/15 goli, tytul Super Lig i turecki superpuchar. Liga 3 = Premier League z Chelsea.",
    "photo": "img/didier-drogba.jpg",
    "natApp": 105,
    "natGoals": 65,
@@ -6042,7 +5982,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/John_Terry",
-   "notes": "",
    "photo": "img/john-terry.jpg",
    "natApp": 78,
    "natGoals": 6,
@@ -6135,7 +6074,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Alessandro_Del_Piero",
-   "notes": "",
    "photo": "img/alessandro-del-piero.jpg",
    "natApp": 91,
    "natGoals": 27,
@@ -6233,7 +6171,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Alessandro_Nesta",
-   "notes": "",
    "photo": "img/alessandro-nesta.jpg",
    "natApp": 78,
    "natGoals": 0,
@@ -6335,7 +6272,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Andrea_Pirlo",
-   "notes": "",
    "photo": "img/andrea-pirlo.jpg",
    "natApp": 116,
    "natGoals": 13,
@@ -6434,7 +6370,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Dunga",
-   "notes": "",
    "photo": "img/dunga.jpg",
    "natApp": 91,
    "natGoals": 6,
@@ -6503,7 +6438,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Francesco_Totti",
-   "notes": "",
    "photo": "img/francesco-totti.jpg",
    "natApp": 58,
    "natGoals": 9,
@@ -6589,7 +6523,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Michael_Ballack",
-   "notes": "",
    "photo": "img/michael-ballack.jpg",
    "natApp": 98,
    "natGoals": 42,
@@ -6693,7 +6626,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Patrick_Kluivert",
-   "notes": "",
    "photo": "img/patrick-kluivert.jpg",
    "natApp": 79,
    "natGoals": 40,
@@ -6701,7 +6633,7 @@
     "league": [
      "Ajax: 1995, 1996",
      "Barcelona: 1999",
-     "PSV: 2007"
+     "PSV Eindhoven: 2007"
     ],
     "natSupercup": [
      "Ajax: 1994, 1995"
@@ -6786,7 +6718,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Henrik_Larsson",
-   "notes": "Celtic (Szkocja) i Helsingborg (Szwecja) wykluczone. Liczone: Feyenoord+Barcelona+ManUtd + reprezentacja.",
    "photo": "img/henrik-larsson.jpg",
    "natApp": 106,
    "natGoals": 37,
@@ -6874,7 +6805,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ashley_Cole",
-   "notes": "",
    "photo": "img/ashley-cole.jpg",
    "natApp": 107,
    "natGoals": 0,
@@ -6970,7 +6900,6 @@
      "third": 1
     }
    },
-   "notes": "Występy/gole ujednolicone do wszystkich meczów oficjalnych (~976/414). 6x La Liga, 3x LM; DFB-Pokal (Schalke) jako puchar kraju; Ballon d'Or 2. 2001, FIFA WPY 3. 2001.",
    "source": "https://en.wikipedia.org/wiki/Ra%C3%BAl_Gonz%C3%A1lez",
    "photo": "img/raul.jpg",
    "natApp": 102,
@@ -7067,7 +6996,6 @@
      "third": 0
     }
    },
-   "notes": "6x LM, Złota Piłka i The Best 2018, MŚ finał 2018 + półfinał 2022.",
    "source": "https://en.wikipedia.org/wiki/Luka_Modri%C4%87",
    "photo": "img/luka-modric.jpg",
    "detail": {
@@ -7167,7 +7095,6 @@
      "third": 1
     }
    },
-   "notes": "5x LM, Złota Piłka 2022, 9 mistrzostw (4 Ligue1 + 4 La Liga + 1 Saudi), MŚ finał 2022.",
    "source": "https://en.wikipedia.org/wiki/Karim_Benzema",
    "photo": "img/karim-benzema.jpg",
    "detail": {
@@ -7272,7 +7199,6 @@
      "third": 0
     }
    },
-   "notes": "Obrońca, 112 goli; MŚ 2010, ME 2008 i 2012, 4x LM, 7 mistrzostw.",
    "source": "https://en.wikipedia.org/wiki/Sergio_Ramos",
    "photo": "img/sergio-ramos.jpg",
    "detail": {
@@ -7285,14 +7211,14 @@
     ],
     "league": [
      "Real Madryt: 2007, 2008, 2012, 2017, 2020",
-     "PSG: 2022, 2023"
+     "Paris Saint-Germain: 2022, 2023"
     ],
     "natCup": [
      "Real Madryt: 2011, 2014"
     ],
     "natSupercup": [
      "Real Madryt: 2008, 2012, 2017, 2020",
-     "PSG: 2022"
+     "Paris Saint-Germain: 2022"
     ],
     "ucl": [
      "Real Madryt: 2014, 2016, 2017, 2018"
@@ -7373,7 +7299,6 @@
      "third": 0
     }
    },
-   "notes": "MŚ 2014, 6x LM (+ przegrany finał 2012), 7 mistrzostw (3 Bundesliga + 4 La Liga).",
    "source": "https://en.wikipedia.org/wiki/Toni_Kroos",
    "photo": "img/toni-kroos.jpg",
    "detail": {
@@ -7481,7 +7406,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Rodri_(footballer,_born_1996)",
-   "notes": "wszystkie ligi top; ME2024.",
    "photo": "img/rodri.jpg",
    "natApp": 70,
    "natGoals": 4,
@@ -7592,7 +7516,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Jude_Bellingham",
-   "notes": "natCup=1 DFB-Pokal; ligi top.",
    "photo": "img/jude-bellingham.jpg",
    "natApp": 56,
    "natGoals": 13,
@@ -7695,7 +7618,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Kevin_De_Bruyne",
-   "notes": "FIX league7=6 Premier+1 Belgian(Genk); belgijska nie top-7 -> 6. natCup3 zawiera 1 DFB-Pokal(Wolfsburg,top ok)+2 FA.",
    "photo": "img/kevin-de-bruyne.jpg",
    "natApp": 124,
    "natGoals": 38,
@@ -7804,7 +7726,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Virgil_van_Dijk",
-   "notes": "FIX league4=2 Premier+2 Scottish(Celtic); szkocka nie top-7 -> 2; leagueCup3 zawiera 1 szkocki -> 2. Groningen/Celtic wystepy? Celtic odjac.",
    "photo": "img/virgil-van-dijk.jpg",
    "natApp": 96,
    "natGoals": 13,
@@ -7911,7 +7832,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Manuel_Neuer",
-   "notes": "niemieckie top. MS2014.",
    "photo": "img/manuel-neuer.jpg",
    "detail": {
     "wc": [
@@ -8020,7 +7940,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Antoine_Griezmann",
-   "notes": "league0 (tylko Segunda). ligi top. Real Sociedad/Atletico/Barca top.",
    "photo": "img/antoine-griezmann.jpg",
    "natApp": 137,
    "natGoals": 44,
@@ -8119,7 +8038,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Sadio_Man%C3%A9",
-   "notes": "FIX league4=Austria(Salzburg)+Premier+Bundesliga+Saudi -> tylko Premier2020+Bundesliga2023 = 2. natCup2 zawiera Puchar Austrii -> 1 (FA Cup). Salzburg+Saudi wystepy odjac.",
    "photo": "img/sadio-mane.jpg",
    "natApp": 132,
    "natGoals": 55,
@@ -8222,7 +8140,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ousmane_Demb%C3%A9l%C3%A9",
-   "notes": "ligi top. Zlota Pilka+The Best 2025.",
    "photo": "img/ousmane-dembele.jpg",
    "natApp": 67,
    "natGoals": 13,
@@ -8334,7 +8251,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Lamine_Yamal",
-   "notes": "ME2024. ligi top.",
    "photo": "img/lamine-yamal.jpg",
    "natApp": 33,
    "natGoals": 7,
@@ -8427,7 +8343,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Franck_Rib%C3%A9ry",
-   "notes": "9 Bundesliga; MS2006 final. Fiorentina wloska top. Marsylia/Bayern top.",
    "photo": "img/franck-ribery.jpg",
    "natApp": 81,
    "natGoals": 16,
@@ -8528,7 +8443,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Philipp_Lahm",
-   "notes": "niemieckie top. MS2014, MS2006/2010 polfinal, ME2008 final, ME2012 polfinal.",
    "photo": "img/philipp-lahm.jpg",
    "detail": {
     "wc": [
@@ -8634,7 +8548,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Bastian_Schweinsteiger",
-   "notes": "8 Bundesliga; natCup8=7 DFB-Pokal+1 FA Cup(ManUtd). Europa League 2017 uefa.",
    "photo": "img/bastian-schweinsteiger.jpg",
    "detail": {
     "wc": [
@@ -8746,7 +8659,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/David_Villa",
-   "notes": "MS2010,ME2008. hiszp top. NYCFC(MLS)+Vissel(JP) wystepy odjac.",
    "photo": "img/david-villa.jpg",
    "natApp": 98,
    "natGoals": 59,
@@ -8762,12 +8674,12 @@
      "Atlético Madryt: 2014"
     ],
     "natCup": [
-     "Zaragoza: 2004",
+     "Real Zaragoza: 2004",
      "Valencia: 2008",
      "Barcelona: 2012"
     ],
     "natSupercup": [
-     "Zaragoza: 2004",
+     "Real Zaragoza: 2004",
      "Barcelona: 2010, 2011"
     ],
     "ucl": [
@@ -8845,7 +8757,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Diego_God%C3%ADn",
-   "notes": "COPA 2011. Atletico hiszp top. Nacional/Velez/AtleticoMineiro/Cerro wystepy odjac.",
    "photo": "img/diego-godin.jpg",
    "natApp": 161,
    "natGoals": 8,
@@ -8942,7 +8853,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Rom%C3%A1rio",
-   "notes": "FIX league=4 (3 Eredivisie PSV + 1 La Liga Barca); agent bledn dal 1 brazylijska. Wystepy 768/597 zawieraja kluby brazylijskie -> mocno odjac (zostaje PSV+Barca+Valencia+repr). FIFA WPY1994.",
    "photo": "img/romario.jpg",
    "natApp": 70,
    "natGoals": 55,
@@ -9040,7 +8950,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gerard_Piqu%C3%A9",
-   "notes": "league10=9 La Liga+1 Premier; natCup7; leagueCup1 EFL. MS2010,ME2012. top.",
    "photo": "img/gerard-pique.jpg",
    "detail": {
     "wc": [
@@ -9146,7 +9055,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Sergio_Busquets",
-   "notes": "FIX league10 zawiera 1 MLS -> 9; leagueCup1=LeaguesCup(US) -> 0; natCup7 Copa del Rey. Miami wystepy odjac. MS2010,ME2012,ME2020 polfinal.",
    "photo": "img/sergio-busquets.jpg",
    "detail": {
     "wc": [
@@ -9242,7 +9150,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Dani_Alves",
-   "notes": "COPA 2007,2019. league9=6 La Liga+1 Serie A+2 Ligue1 top. natCup7 zawiera Copa do Nordeste -> 6. Bahia/SaoPaulo/Pumas wystepy odjac.",
    "photo": "img/dani-alves.jpg",
    "detail": {
     "wc": [
@@ -9255,21 +9162,21 @@
     "league": [
      "Barcelona: 2009, 2010, 2011, 2013, 2015, 2016",
      "Juventus: 2017",
-     "PSG: 2018, 2019"
+     "Paris Saint-Germain: 2018, 2019"
     ],
     "natCup": [
      "Sevilla: 2007",
      "Barcelona: 2009, 2012, 2015, 2016",
      "Juventus: 2017",
-     "PSG: 2018"
+     "Paris Saint-Germain: 2018"
     ],
     "leagueCup": [
-     "PSG: 2018"
+     "Paris Saint-Germain: 2018"
     ],
     "natSupercup": [
      "Sevilla: 2007",
      "Barcelona: 2009, 2010, 2011, 2013",
-     "PSG: 2017"
+     "Paris Saint-Germain: 2017"
     ],
     "ucl": [
      "Barcelona: 2009, 2011, 2015"
@@ -9360,7 +9267,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Marcelo_(footballer,_born_1988)",
-   "notes": "6 La Liga top. Fluminense(brazyl) wystepy odjac.",
    "photo": "img/marcelo.jpg",
    "detail": {
     "wc": [
@@ -9452,7 +9358,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Thiago_Silva",
-   "notes": "COPA 2019 win,2021 final. league9=7 Ligue1+1 Serie A+1 Primeira(Porto top). MS2014 polfinal. Fluminense wystepy odjac.",
    "photo": "img/thiago-silva.jpg",
    "detail": {
     "wc": [
@@ -9464,18 +9369,18 @@
     ],
     "league": [
      "AC Milan: 2011",
-     "PSG: 2013, 2014, 2015, 2016, 2018, 2019, 2020",
+     "Paris Saint-Germain: 2013, 2014, 2015, 2016, 2018, 2019, 2020",
      "Porto: 2026"
     ],
     "natCup": [
-     "PSG: 2015, 2016, 2017, 2018, 2020"
+     "Paris Saint-Germain: 2015, 2016, 2017, 2018, 2020"
     ],
     "leagueCup": [
-     "PSG: 2014, 2015, 2016, 2017, 2018, 2020"
+     "Paris Saint-Germain: 2014, 2015, 2016, 2017, 2018, 2020"
     ],
     "natSupercup": [
      "AC Milan: 2011",
-     "PSG: 2013, 2015, 2017, 2018, 2019"
+     "Paris Saint-Germain: 2013, 2015, 2017, 2018, 2019"
     ],
     "ucl": [
      "Chelsea: 2021"
@@ -9561,7 +9466,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9",
-   "notes": "ligi top. MS2018 win,2022 final.",
    "photo": "img/kylian-mbappe.jpg",
    "natApp": 106,
    "natGoals": 66,
@@ -9572,7 +9476,7 @@
      "2026 (półfinał)"
     ],
     "league": [
-     "Monaco: 2017",
+     "AS Monaco: 2017",
      "Paris Saint-Germain: 2018, 2019, 2020, 2022, 2023, 2024"
     ],
     "natCup": [
@@ -9674,7 +9578,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Neymar",
-   "notes": "COPA final2021. league7=2 La Liga+5 Ligue1 top. natCup7. Santos(br)+AlHilal(sa) wystepy odjac.",
    "photo": "img/neymar.jpg",
    "natApp": 130,
    "natGoals": 80,
@@ -9787,7 +9690,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Mohamed_Salah",
-   "notes": "FIX league4=2 Premier+2 Swiss(Basel); szwajc nie top-7 -> 2. Basel wystepy odjac.",
    "photo": "img/mohamed-salah.jpg",
    "natApp": 121,
    "natGoals": 68,
@@ -9889,7 +9791,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Erling_Haaland",
-   "notes": "FIX league4=Austria(Salzburg)+3 Premier; Austria nie top-7 -> 3. Salzburg/Molde wystepy odjac.",
    "photo": "img/erling-haaland.jpg",
    "natApp": 55,
    "natGoals": 62,
@@ -9993,7 +9894,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Vin%C3%ADcius_J%C3%BAnior",
-   "notes": "COPA final2021. 3 La Liga top. Flamengo wystepy odjac. The Best 2024.",
    "photo": "img/vinicius-junior.jpg",
    "natApp": 54,
    "natGoals": 13,
@@ -10092,7 +9992,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/%C3%81ngel_Di_Mar%C3%ADa",
-   "notes": "COPA 2021,2024 win;2015,2016 final. league7=5 Ligue1+2 Primeira top. Rosario(arg) wystepy odjac.",
    "photo": "img/angel-di-maria.jpg",
    "detail": {
     "wc": [
@@ -10109,24 +10008,24 @@
     "league": [
      "Benfica: 2010",
      "Real Madryt: 2012",
-     "PSG: 2016, 2018, 2019, 2020, 2022"
+     "Paris Saint-Germain: 2016, 2018, 2019, 2020, 2022"
     ],
     "natCup": [
      "Real Madryt: 2011, 2014",
-     "PSG: 2016, 2017, 2018, 2020, 2021"
+     "Paris Saint-Germain: 2016, 2017, 2018, 2020, 2021"
     ],
     "leagueCup": [
      "Benfica: 2009, 2010, 2025",
-     "PSG: 2016, 2017, 2018, 2020"
+     "Paris Saint-Germain: 2016, 2017, 2018, 2020"
     ],
     "natSupercup": [
      "Benfica: 2023",
      "Real Madryt: 2012",
-     "PSG: 2016, 2017, 2018, 2019, 2020"
+     "Paris Saint-Germain: 2016, 2017, 2018, 2019, 2020"
     ],
     "ucl": [
      "Real Madryt: 2014",
-     "PSG 2020 (finał)"
+     "Paris Saint-Germain 2020 (finał)"
     ],
     "euroSupercup": [
      "Real Madryt: 2014"
@@ -10209,7 +10108,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/N%27Golo_Kant%C3%A9",
-   "notes": "FIX league3=2 Premier+1 Saudi -> 2; natCup2=FA+King'sCup(sa) -> 1. AlIttihad wystepy odjac. MS2018,ME2016 final.",
    "photo": "img/n-golo-kante.jpg",
    "natApp": 69,
    "natGoals": 2,
@@ -10305,7 +10203,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Joshua_Kimmich",
-   "notes": "10 Bundesliga top. ME2016 polfinal.",
    "photo": "img/joshua-kimmich.jpg",
    "natApp": 114,
    "natGoals": 10,
@@ -10398,7 +10295,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Casemiro",
-   "notes": "COPA 2019 win,2021 final. 3 La Liga top. SaoPaulo(br) wystepy odjac.",
    "photo": "img/casemiro.jpg",
    "natApp": 91,
    "natGoals": 10,
@@ -10503,7 +10399,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gareth_Bale",
-   "notes": "3 La Liga top. Tottenham/Southampton top. LAFC(MLS) wystepy odjac. ME2016 polfinal.",
    "photo": "img/gareth-bale.jpg",
    "natApp": 111,
    "natGoals": 41,
@@ -10601,7 +10496,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Hristo_Stoichkov",
-   "notes": "FIX league8=3 CSKA(bulg)+5 Barca; bulg nie top-7 -> 5. natCup6 zawiera 4 bulg -> 2 Copa del Rey. CSKA wystepy odjac. Zlota Pilka1994,MS1994 polfinal.",
    "photo": "img/hristo-stoichkov.jpg",
    "natApp": 83,
    "natGoals": 37,
@@ -10703,7 +10597,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/George_Weah",
-   "notes": "FIX league3=1 Ligue1(PSG)+2 Serie A(Milan) top (agent dal 4 z liberyjska). natCup4=3 Coupe de France+1 FA Cup. Monaco/Milan/PSG/Marsylia/Chelsea/ManCity top; afryk. odjac. Zlota Pilka1995,FIFA WPY1995.",
    "photo": "img/george-weah.jpg",
    "natApp": 75,
    "natGoals": 18,
@@ -10795,7 +10688,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Luis_Su%C3%A1rez",
-   "notes": "",
    "photo": "img/luis-suarez.jpg",
    "natApp": 143,
    "natGoals": 69,
@@ -10903,7 +10795,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Edinson_Cavani",
-   "notes": "",
    "photo": "img/edinson-cavani.jpg",
    "natApp": 136,
    "natGoals": 58,
@@ -11001,7 +10892,6 @@
    },
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Harry_Kane",
-   "notes": "",
    "photo": "img/harry-kane.jpg",
    "natApp": 121,
    "natGoals": 85,
@@ -11048,7 +10938,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Thomas_M%C3%BCller",
-   "notes": "",
    "photo": "img/thomas-muller.jpg",
    "counts": {
     "wc": {
@@ -11148,7 +11037,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/David_Alaba",
-   "notes": "",
    "photo": "img/david-alaba.jpg",
    "counts": {
     "wc": {
@@ -11248,7 +11136,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Marquinhos",
-   "notes": "",
    "photo": "img/marquinhos.jpg",
    "counts": {
     "wc": {
@@ -11301,26 +11188,26 @@
      "2021 (finał)"
     ],
     "league": [
-     "PSG: 2014, 2015, 2016, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026"
+     "Paris Saint-Germain: 2014, 2015, 2016, 2018, 2019, 2020, 2022, 2023, 2024, 2025, 2026"
     ],
     "natCup": [
-     "PSG: 2015, 2016, 2017, 2018, 2020, 2021, 2024, 2025"
+     "Paris Saint-Germain: 2015, 2016, 2017, 2018, 2020, 2021, 2024, 2025"
     ],
     "leagueCup": [
-     "PSG: 2014, 2015, 2016, 2017, 2018, 2020"
+     "Paris Saint-Germain: 2014, 2015, 2016, 2017, 2018, 2020"
     ],
     "natSupercup": [
-     "PSG: 2014, 2015, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025"
+     "Paris Saint-Germain: 2014, 2015, 2017, 2018, 2019, 2020, 2022, 2023, 2024, 2025"
     ],
     "ucl": [
-     "PSG: 2025, 2026",
-     "PSG 2020 (finał)"
+     "Paris Saint-Germain: 2025, 2026",
+     "Paris Saint-Germain 2020 (finał)"
     ],
     "euroSupercup": [
-     "PSG: 2025"
+     "Paris Saint-Germain: 2025"
     ],
     "intercontinental": [
-     "PSG: 2025"
+     "Paris Saint-Germain: 2025"
     ]
    },
    "natApp": 110,
@@ -11349,7 +11236,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Lothar_Matth%C3%A4us",
-   "notes": "",
    "photo": "img/lothar-matthaus.jpg",
    "counts": {
     "wc": {
@@ -11462,7 +11348,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Arjen_Robben",
-   "notes": "",
    "photo": "img/arjen-robben.jpg",
    "counts": {
     "wc": {
@@ -11577,7 +11462,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/J%C3%A9r%C3%B4me_Boateng",
-   "notes": "",
    "photo": "img/jerome-boateng.jpg",
    "counts": {
     "wc": {
@@ -11677,7 +11561,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Dani_Carvajal",
-   "notes": "",
    "photo": "img/dani-carvajal.jpg",
    "counts": {
     "wc": {
@@ -11770,7 +11653,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ruud_Gullit",
-   "notes": "",
    "photo": "img/ruud-gullit.jpg",
    "counts": {
     "wc": {
@@ -11874,7 +11756,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Marco_van_Basten",
-   "notes": "",
    "photo": "img/marco-van-basten.jpg",
    "counts": {
     "wc": {
@@ -11980,7 +11861,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Xabi_Alonso",
-   "notes": "",
    "photo": "img/xabi-alonso.jpg",
    "counts": {
     "wc": {
@@ -12085,7 +11965,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Carles_Puyol",
-   "notes": "",
    "photo": "img/carles-puyol.jpg",
    "counts": {
     "wc": {
@@ -12180,7 +12059,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Bernardo_Silva",
-   "notes": "",
    "photo": "img/bernardo-silva.jpg",
    "counts": {
     "wc": {
@@ -12230,7 +12108,7 @@
    "detail": {
     "league": [
      "Benfica: 2014",
-     "Monaco: 2017",
+     "AS Monaco: 2017",
      "Manchester City: 2018, 2019, 2021, 2022, 2023, 2024"
     ],
     "natCup": [
@@ -12282,7 +12160,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Miroslav_Klose",
-   "notes": "",
    "photo": "img/miroslav-klose.jpg",
    "counts": {
     "wc": {
@@ -12384,7 +12261,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Achraf_Hakimi",
-   "notes": "",
    "photo": "img/achraf-hakimi.jpg",
    "counts": {
     "wc": {
@@ -12437,23 +12313,23 @@
     ],
     "league": [
      "Inter Mediolan: 2021",
-     "PSG: 2022, 2023, 2024, 2025, 2026"
+     "Paris Saint-Germain: 2022, 2023, 2024, 2025, 2026"
     ],
     "natCup": [
-     "PSG: 2024, 2025"
+     "Paris Saint-Germain: 2024, 2025"
     ],
     "natSupercup": [
      "Real Madryt: 2017",
      "Borussia Dortmund: 2019",
-     "PSG: 2022, 2023, 2024"
+     "Paris Saint-Germain: 2022, 2023, 2024"
     ],
     "ucl": [
      "Real Madryt: 2018",
-     "PSG: 2025, 2026"
+     "Paris Saint-Germain: 2025, 2026"
     ],
     "euroSupercup": [
      "Real Madryt: 2017",
-     "PSG: 2025"
+     "Paris Saint-Germain: 2025"
     ],
     "intercontinental": [
      "Real Madryt: 2017"
@@ -12485,7 +12361,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/%C4%B0lkay_G%C3%BCndo%C4%9Fan",
-   "notes": "",
    "photo": "img/ilkay-gundogan.jpg",
    "counts": {
     "wc": {
@@ -12586,7 +12461,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Lautaro_Mart%C3%ADnez",
-   "notes": "",
    "photo": "img/lautaro-martinez.jpg",
    "counts": {
     "wc": {
@@ -12683,7 +12557,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Paul_Scholes",
-   "notes": "",
    "photo": "img/paul-scholes.jpg",
    "counts": {
     "wc": {
@@ -12777,7 +12650,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Giorgio_Chiellini",
-   "notes": "",
    "photo": "img/giorgio-chiellini.jpg",
    "counts": {
     "wc": {
@@ -12865,7 +12737,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Thiago_Alc%C3%A2ntara",
-   "notes": "",
    "photo": "img/thiago-alcantara.jpg",
    "counts": {
     "wc": {
@@ -12970,7 +12841,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Leonardo_Bonucci",
-   "notes": "",
    "photo": "img/leonardo-bonucci.jpg",
    "counts": {
     "wc": {
@@ -13058,7 +12928,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Sami_Khedira",
-   "notes": "",
    "photo": "img/sami-khedira.jpg",
    "counts": {
     "wc": {
@@ -13164,7 +13033,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Patrice_Evra",
-   "notes": "",
    "photo": "img/patrice-evra.jpg",
    "counts": {
     "wc": {
@@ -13223,7 +13091,7 @@
      "Juventus: 2015, 2016"
     ],
     "leagueCup": [
-     "Monaco: 2003",
+     "AS Monaco: 2003",
      "Manchester United: 2006, 2009, 2010"
     ],
     "natSupercup": [
@@ -13232,7 +13100,7 @@
     ],
     "ucl": [
      "Manchester United: 2008",
-     "Monaco 2004 (finał)",
+     "AS Monaco 2004 (finał)",
      "Manchester United 2009 (finał)",
      "Manchester United 2011 (finał)",
      "Juventus 2015 (finał)"
@@ -13269,7 +13137,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Arturo_Vidal",
-   "notes": "",
    "photo": "img/arturo-vidal.jpg",
    "counts": {
     "wc": {
@@ -13371,7 +13238,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/David_Silva",
-   "notes": "",
    "photo": "img/david-silva.jpg",
    "counts": {
     "wc": {
@@ -13467,7 +13333,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Sergio_Ag%C3%BCero",
-   "notes": "",
    "photo": "img/sergio-aguero.jpg",
    "counts": {
     "wc": {
@@ -13571,7 +13436,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Rapha%C3%ABl_Varane",
-   "notes": "",
    "photo": "img/raphael-varane.jpg",
    "counts": {
     "wc": {
@@ -13672,7 +13536,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Cesc_F%C3%A0bregas",
-   "notes": "",
    "photo": "img/cesc-fabregas.jpg",
    "counts": {
     "wc": {
@@ -13784,7 +13647,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Javier_Mascherano",
-   "notes": "",
    "photo": "img/javier-mascherano.jpg",
    "counts": {
     "wc": {
@@ -13883,7 +13745,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Jordi_Alba",
-   "notes": "",
    "photo": "img/jordi-alba.jpg",
    "counts": {
     "wc": {
@@ -13973,7 +13834,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Marco_Verratti",
-   "notes": "",
    "photo": "img/marco-verratti.jpg",
    "counts": {
     "wc": {
@@ -14066,7 +13926,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/V%C3%ADctor_Vald%C3%A9s",
-   "notes": "",
    "photo": "img/victor-valdes.jpg",
    "counts": {
     "wc": {
@@ -14161,7 +14020,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Gonzalo_Higua%C3%ADn",
-   "notes": "",
    "photo": "img/gonzalo-higuain.jpg",
    "counts": {
     "wc": {
@@ -14261,7 +14119,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Isco",
-   "notes": "",
    "photo": "img/isco.jpg",
    "counts": {
     "wc": {
@@ -14354,7 +14211,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Kyle_Walker",
-   "notes": "",
    "photo": "img/kyle-walker.jpg",
    "counts": {
     "wc": {
@@ -14458,7 +14314,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Blaise_Matuidi",
-   "notes": "",
    "photo": "img/blaise-matuidi.jpg",
    "counts": {
     "wc": {
@@ -14556,7 +14411,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Ivan_Rakiti%C4%87",
-   "notes": "",
    "photo": "img/ivan-rakitic.jpg",
    "counts": {
     "wc": {
@@ -14651,7 +14505,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Thibaut_Courtois",
-   "notes": "",
    "photo": "img/thibaut-courtois.jpg",
    "counts": {
     "wc": {
@@ -14760,7 +14613,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Michel_Platini",
-   "notes": "",
    "photo": "img/michel-platini.jpg",
    "counts": {
     "wc": {
@@ -14865,7 +14717,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Diego_Maradona",
-   "notes": "",
    "photo": "img/diego-maradona.jpg",
    "counts": {
     "wc": {
@@ -14963,7 +14814,6 @@
    "style": "counts",
    "dataComplete": true,
    "source": "https://en.wikipedia.org/wiki/Zbigniew_Boniek",
-   "notes": "",
    "photo": "img/zbigniew-boniek.jpg",
    "counts": {
     "wc": {
@@ -15019,7 +14869,7 @@
     ],
     "natCup": [
      "Juventus: 1983",
-     "Roma: 1986"
+     "AS Roma: 1986"
     ],
     "ucl": [
      "Juventus: 1985",

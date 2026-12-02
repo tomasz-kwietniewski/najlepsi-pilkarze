@@ -1,20 +1,17 @@
 # -*- coding: utf-8 -*-
 """
-merge_detail.py - dopisuje pole `detail` (trofea i lata) do graczy w players.json
-i WALIDUJE, ze liczba wpisow zgadza sie z `counts` (punktacja). Dzieki temu
-"Trofea i lata" nigdy nie rozjada sie z punktami.
-
-Wejscie: plik JSON {"Nazwa gracza": { "<categoryKey>": ["...", ...], ... }, ...}
-Dopasowanie nazw odporne na akcenty/wielkosc liter (NFKD + casefold), jak integrate_batch.py.
+merge_detail.py - dopisuje pole `detail` (trofea i lata) do graczy w players.json,
+WALIDUJE spojnosc z `counts` (w obie strony, dla wszystkich 14 kategorii) i od razu
+przelicza `byLeague` (mnoznik sily ligi).
 
 Format detail wg kategorii:
   - klubowe plaskie (league, natCup, leagueCup, natSupercup, euroSupercup, intercontinental):
-      ["Klub: 1999, 2005, 2006", "PSG: 2022, 2023"]  -> liczba LAT (po przecinkach) == counts[key]
+      ["Klub: 1999, 2005, 2006", "Paris Saint-Germain: 2022, 2023"]  -> liczba LAT == counts[key]
   - klubowe z miejscami (ucl, uefa, conference):
-      same wygrane: ["Barcelona: 2006, 2009"]; przegrany final z tagiem: ["... (final)"]
-      -> #lat-bez-tagu == win, #wpisow "(final)" == final
-  - reprezentacyjne (wc, euro, copa): ["2022 (mistrz)", "2014 (final)", "2019 (polfinal)"]
-      -> mistrz==win, final==final, polfinal==semi
+      same wygrane: ["Barcelona: 2006, 2009"]; przegrany final z tagiem: ["... (finał)"]
+      -> #lat-bez-tagu == win, #lat-z-tagiem "(finał)" == final
+  - reprezentacyjne (wc, euro, copa): ["2022 (mistrz)", "2014 (finał)", "2019 (półfinał)"]
+      -> mistrz==win, finał==final, półfinał==semi
   - nagrody (ballon, fifa): ["2009 (1.)", "2021 (2.)", "2018 (3.)"]
       -> "1."==first, "2."==second, "3."==third
 
@@ -23,14 +20,17 @@ Format wejscia (dwa warianty per gracz):
   B) audyt+detail:  {"Nazwa": {"counts": {...pelne counts wg Wikipedii...}, "detail": {...}}}
      -> nadpisuje counts, raportuje ROZNICE vs stare + wplyw na punkty, waliduje detail vs NOWE counts.
 
-Uzycie:  python tools/merge_detail.py public/data/players.json path/to/detail.json
-         (dodaj --dry-run, aby tylko zwalidowac i pokazac roznice bez zapisu)
+Uzycie:  python tools/merge_detail.py public/data/players.json path/to/detail.json [--dry-run]
 """
-import json, sys, re, os, unicodedata
+import argparse
+import os
+import re
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-# Wagi czytane WPROST ze scoring.js - zero replik, zero rozjazdu (patrz scoring_weights.py).
-from scoring_weights import WEIGHTS, cat_points, TROPHY_KEYS
+from build_league_split import compute_by_league  # noqa: E402
+from common import load_json, norm, save_json  # noqa: E402
+from scoring_weights import TROPHY_KEYS, cat_points  # noqa: E402
 
 
 def counts_diff(old, new):
@@ -45,31 +45,26 @@ def counts_diff(old, new):
             out.append((key, o, n, dp))
     return out
 
+
 FLAT = {"league", "natCup", "leagueCup", "natSupercup", "euroSupercup", "intercontinental"}
 PLACED_CLUB = {"ucl": ["win", "final"], "uefa": ["win", "final"], "conference": ["win", "final"]}
 REP = {"wc": ["win", "final", "semi"], "euro": ["win", "final", "semi"], "copa": ["win", "final", "semi"]}
 AWARD = {"ballon": ["first", "second", "third"], "fifa": ["first", "second", "third"]}
 
-REP_TAG = {"mistrz": "win", "final": "final", u"finał": "final", "polfinal": "semi", u"półfinał": "semi"}
 AWARD_TAG = {"1.": "first", "2.": "second", "3.": "third"}
-
-
-def norm(s):
-    # ł/Ł nie rozkladaja sie w NFKD i gina przy ascii-ignore ("finał"->"fina"); mapuj recznie
-    s = s.replace(u"ł", "l").replace(u"Ł", "L")
-    return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().casefold().strip()
 
 
 def count_years(entry):
     # "Klub: 1999, 2005, 2006" -> 3 ; "2022" -> 1
     part = entry.split(":", 1)[1] if ":" in entry else entry
-    return len([y for y in re.findall(r"\d{4}", part)])
+    return len(re.findall(r"\d{4}", part))
 
 
 def validate(name, key, arr, counts):
     """Zwraca liste bledow spojnosci detail[key] vs counts[key]."""
     errs = []
-    c = counts.get(key)
+    arr = arr or []
+    c = (counts or {}).get(key)
     if key in FLAT:
         want = c or 0
         got = sum(count_years(e) for e in arr)
@@ -79,22 +74,30 @@ def validate(name, key, arr, counts):
         want = {p: (c or {}).get(p, 0) for p in PLACED_CLUB[key]}
         got = {"win": 0, "final": 0}
         for e in arr:
+            n = count_years(e)
+            if n == 0:
+                errs.append(f"{key}: brak roku w '{e}'")
+                continue
             m = re.search(r"\(([^)]+)\)", e)
             if m and norm(m.group(1)) == "final":
-                got["final"] += 1   # przegrany final LM/PU z tagiem "(finał)"
+                got["final"] += n   # przegrany final LM/PU z tagiem "(finał)" (obsluguje tez wiele lat)
             else:
-                got["win"] += count_years(e)   # same lata = wygrane
+                got["win"] += n     # same lata = wygrane
         if got != want:
             errs.append(f"{key}: {got} != counts {want}")
     elif key in REP:
         want = {p: (c or {}).get(p, 0) for p in REP[key]}
         got = {"win": 0, "final": 0, "semi": 0}
         for e in arr:
+            n = count_years(e)
+            if n == 0:
+                errs.append(f"{key}: brak roku w '{e}'")
+                continue
             m = re.search(r"\(([^)]+)\)", e)
             tag = norm(m.group(1)) if m else ""
             slot = {"mistrz": "win", "final": "final", "polfinal": "semi"}.get(tag)
             if slot:
-                got[slot] += 1
+                got[slot] += n
             else:
                 errs.append(f"{key}: nieznany tag w '{e}'")
         if got != want:
@@ -103,10 +106,14 @@ def validate(name, key, arr, counts):
         want = {p: (c or {}).get(p, 0) for p in AWARD[key]}
         got = {"first": 0, "second": 0, "third": 0}
         for e in arr:
+            n = count_years(e)
+            if n == 0:
+                errs.append(f"{key}: brak roku w '{e}'")
+                continue
             m = re.search(r"\(([123]\.)\)", e)
             slot = AWARD_TAG.get(m.group(1)) if m else None
             if slot:
-                got[slot] += 1
+                got[slot] += n
             else:
                 errs.append(f"{key}: nieznane miejsce w '{e}'")
         if got != want:
@@ -116,12 +123,27 @@ def validate(name, key, arr, counts):
     return errs
 
 
+def validate_player(name, detail, counts):
+    """Pelna dwukierunkowa walidacja detail <-> counts dla wszystkich kategorii."""
+    detail = detail or {}
+    counts = counts or {}
+    errs = []
+    keys = list(TROPHY_KEYS) + [k for k in detail if k not in TROPHY_KEYS]
+    for key in keys:
+        errs.extend(validate(name, key, detail.get(key) or [], counts))
+    return errs
+
+
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    dry = "--dry-run" in sys.argv
-    players_path, detail_path = args[0], args[1]
-    data = json.load(open(players_path, encoding="utf-8"))
-    details = json.load(open(detail_path, encoding="utf-8"))
+    sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description="Dopisuje detail/counts do players.json z pelna walidacja.")
+    ap.add_argument("players_path", help="Sciezka do players.json")
+    ap.add_argument("detail_path", help="Sciezka do pliku delta/detail JSON")
+    ap.add_argument("--dry-run", action="store_true", help="Tylko walidacja i raport roznic bez zapisu")
+    args = ap.parse_args()
+
+    data = load_json(args.players_path)
+    details = load_json(args.detail_path)
 
     by_norm = {norm(p["name"]): p for p in data["players"]}
     all_errs, applied, corrections = [], [], []
@@ -142,12 +164,23 @@ def main():
             counts = new_counts
         else:
             counts = p.get("counts") or {}
-        for key, arr in detail.items():
-            for e in validate(name, key, arr, counts):
-                all_errs.append(f"{name} -> {e}")
+
+        for e in validate_player(name, detail, counts):
+            all_errs.append(f"{name} -> {e}")
+
+        by, unk, mm = compute_by_league(detail, counts)
+        for u in unk:
+            all_errs.append(f"{name} -> nierozpoznany klub w byLeague: {u}")
+        for k, got, want in mm:
+            all_errs.append(f"{name} -> byLeague.{k} ({got}) != counts ({want})")
+
         if new_counts is not None:
             p["counts"] = new_counts
         p["detail"] = detail
+        if by:
+            p["byLeague"] = by
+        else:
+            p.pop("byLeague", None)
         applied.append(p["name"])
 
     if corrections:
@@ -159,18 +192,18 @@ def main():
                 print(f"    {key}: {o} -> {n}  ({dp:+g} pkt)")
             print(f"    RAZEM: {tot:+g} pkt")
     if all_errs:
-        print("BLEDY SPOJNOSCI (detail vs counts):")
+        print("BLEDY SPOJNOSCI (detail vs counts / byLeague):")
         for e in all_errs:
             print("  -", e)
         print("Nie zapisano. Popraw dane i uruchom ponownie.")
         sys.exit(1)
 
-    print("OK - spojne z counts:", ", ".join(applied))
-    if dry:
+    print("OK - spojne z counts i byLeague:", ", ".join(applied))
+    if args.dry_run:
         print("(--dry-run: bez zapisu)")
         return
-    json.dump(data, open(players_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("Zapisano", players_path)
+    save_json(args.players_path, data, indent=1)
+    print("Zapisano", args.players_path)
 
 
 if __name__ == "__main__":
